@@ -1,5 +1,21 @@
 # Implementation Progress
 
+## Phase 0 — repository integrity and reproducible baseline
+
+- **Status:** completed
+- **Trigger:** public GitHub snapshot at `https://github.com/bahastn/egfs_erp.git` contained only documentation and `pom.xml`; all implementation code, migrations, templates, tests and tooling existed only in the local working tree.
+- **Actions taken:**
+  - Created a local tarball backup of `C:\Castle\EGFS-ERP` before any repository mutation.
+  - Committed the full local baseline to `main` as `bd3ea98`.
+  - Created local safety branch `safety/phase0-baseline` pointing to the same commit.
+  - Pushed `main` to the public repository.
+  - Cloned the pushed commit into `C:\Castle\EGFS-ERP-fresh-clone`.
+  - Verified `bash ./mvnw clean verify` on the fresh clone: **BUILD SUCCESS; 62 tests, 0 failures, 0 errors, 1 optional Docker-only skip**.
+  - Provisioned a local PostgreSQL 12 database with `tools/db/provision-postgres.sh`.
+  - Started the application with `dev` profile and bootstrap admin enabled.
+  - Exercised real browser-equivalent HTTP workflows: login, business-group create/list/edit, account create/search/details/tree, and Arabic/English locale switching.
+- **Note:** the GitHub default branch remains `master` from the earlier incomplete snapshot; `main` now holds the complete baseline and should be set as the default branch through the GitHub web UI (`gh` CLI is not installed on this host).
+
 ## Current baseline
 
 Project: EGFS-ERP  
