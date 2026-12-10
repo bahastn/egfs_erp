@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:lang="${#locale.language}" th:dir="${#locale.language == 'ar' ? 'rtl' : 'ltr'}">
+<head th:replace="~{fragments/common :: head(#{dashboard.title})}"></head>
+<body th:with="activePage='dashboard'">
+<div class="app-shell">
+    <aside th:replace="~{fragments/common :: sidebar}"></aside>
+    <div class="workspace">
+        <header th:replace="~{fragments/common :: topbar}"></header>
+        <main class="page-content">
+            <div class="page-heading">
+                <div><p class="eyebrow" th:text="#{dashboard.welcome}">Operational overview</p><h1 th:text="#{dashboard.title}">Dashboard</h1></div>
+                <a class="btn btn-primary" th:if="${selectedGroup != null}" sec:authorize="hasAuthority('ACCOUNT_READ')"
+                   th:href="@{/accounts(groupId=${selectedGroup.id})}" th:text="#{dashboard.openAccounts}">Accounts</a>
+            </div>
+            <form class="group-selector" method="get" th:action="@{/}">
+                <label for="dashboard-group" th:text="#{dashboard.group}">Business group</label>
+                <div class="d-flex gap-2">
+                    <select id="dashboard-group" name="groupId" class="form-select" onchange="this.form.submit()">
+                        <option value="" th:text="#{dashboard.selectGroup}">Select</option>
+                        <option th:each="group : ${groups}" th:value="${group.id}" th:text="${group.name}"
+                                th:selected="${selectedGroup != null && selectedGroup.id == group.id}"></option>
+                    </select>
+                    <noscript><button class="btn btn-secondary" type="submit" th:text="#{account.apply}">Apply</button></noscript>
+                </div>
+            </form>
+            <div class="alert alert-info d-flex justify-content-between align-items-center gap-3" th:if="${groups.isEmpty()}">
+                <span th:text="#{dashboard.noGroups}"></span>
+                <a class="btn btn-sm btn-primary text-nowrap" sec:authorize="hasAuthority('GROUP_WRITE')" th:href="@{/configuration/groups/new}" th:text="#{group.new}"></a>
+            </div>
+            <div class="alert alert-light border" th:if="${!groups.isEmpty() && selectedGroup == null}" th:text="#{dashboard.chooseGroup}"></div>
+            <section class="content-card" th:if="${groupInfo != null}">
+                <div class="card-heading"><h2 th:text="#{group.generalSettings}"></h2></div>
+                <dl class="detail-list">
+                    <div th:if="${groupInfo.legacyGroupId != null}"><dt th:text="#{group.legacyGroupId}"></dt><dd th:text="${groupInfo.legacyGroupId}"></dd></div>
+                    <div><dt th:text="#{group.name}"></dt><dd th:text="${groupInfo.name}"></dd></div>
+                    <div th:if="${groupInfo.subName != null}"><dt th:text="#{group.subName}"></dt><dd th:text="${groupInfo.subName}"></dd></div>
+                    <div th:if="${groupInfo.address1 != null}"><dt th:text="#{group.address1}"></dt><dd th:text="${groupInfo.address1}"></dd></div>
+                    <div th:if="${groupInfo.address2 != null}"><dt th:text="#{group.address2}"></dt><dd th:text="${groupInfo.address2}"></dd></div>
+                    <div th:if="${groupInfo.poBox != null}"><dt th:text="#{group.poBox}"></dt><dd th:text="${groupInfo.poBox}"></dd></div>
+                </dl>
+            </section>
+            <th:block th:if="${statistics != null}">
+                <section class="metric-grid" aria-label="Account totals">
+                    <article class="metric-card"><span th:text="#{dashboard.totalAccounts}">Total</span><strong th:text="${statistics.totalAccounts}">0</strong></article>
+                    <article class="metric-card"><span th:text="#{dashboard.activeAccounts}">Active</span><strong th:text="${statistics.activeAccounts}">0</strong></article>
+                    <article class="metric-card"><span th:text="#{dashboard.detailAccounts}">Detail</span><strong th:text="${statistics.detailAccounts}">0</strong></article>
+                </section>
+                <section class="content-card chart-card">
+                    <div class="card-heading"><h2 th:text="#{dashboard.accountTypes}">Accounts by type</h2></div>
+                    <div class="chart-wrap" th:if="${!statistics.accountTypeValues.isEmpty()}"><canvas id="account-type-chart" aria-label="Accounts by type"></canvas></div>
+                    <p class="text-muted" th:if="${statistics.accountTypeValues.isEmpty()}" th:text="#{dashboard.noChart}"></p>
+                </section>
+            </th:block>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/common :: scripts}"></div>
+<script th:if="${statistics != null}" th:src="@{/webjars/chart.js/4.6.3/dist/chart.umd.js}"></script>
+<script th:if="${statistics != null && !statistics.accountTypeValues.isEmpty()}" th:inline="javascript">
+    const accountTypeLabels = /*[[${statistics.accountTypeLabels}]]*/ [];
+    const accountTypeValues = /*[[${statistics.accountTypeValues}]]*/ [];
+    EGFS.renderAccountTypeChart(document.getElementById('account-type-chart'), accountTypeLabels, accountTypeValues);
+</script>
+</body>
+</html>

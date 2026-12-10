@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" th:dir="${#locale.language == 'ar' ? 'rtl' : 'ltr'}">
+<head th:replace="~{fragments/common :: head(${editing} ? #{account.editTitle} : #{account.newTitle})}"></head>
+<body th:with="activePage='accounts'">
+<div class="app-shell">
+    <aside th:replace="~{fragments/common :: sidebar}"></aside>
+    <div class="workspace">
+        <header th:replace="~{fragments/common :: topbar}"></header>
+        <main class="page-content">
+            <div class="page-heading">
+                <div><p class="eyebrow" th:text="${selectedGroup.name}"></p><h1 th:text="${editing} ? #{account.editTitle} : #{account.newTitle}"></h1></div>
+                <a class="btn btn-outline-secondary" th:href="${editing} ? @{/accounts/{groupId}/{number}(groupId=${selectedGroup.id},number=${accountForm.accountNumber})} : @{/accounts(groupId=${selectedGroup.id})}" th:text="#{common.cancel}"></a>
+            </div>
+            <form method="post" th:action="${formAction}" th:object="${accountForm}">
+                <div class="alert alert-danger" th:if="${#fields.hasErrors('*')}" th:text="#{validation.fixErrors}"></div>
+                <section class="content-card">
+                    <div class="card-heading"><h2 th:text="#{account.generalInfo}"></h2></div>
+                    <div class="form-grid">
+                        <div><label for="account-number" class="form-label required-label" th:text="#{account.number}"></label>
+                            <input id="account-number" th:field="*{accountNumber}" type="number" min="1" required th:readonly="${editing}" class="form-control" th:classappend="${#fields.hasErrors('accountNumber')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{accountNumber}"></div></div>
+                        <div><label for="account-name" class="form-label required-label" th:text="#{account.name}"></label>
+                            <input id="account-name" th:field="*{name}" maxlength="50" required class="form-control" th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{name}"></div></div>
+                        <div><label for="account-clean-name" class="form-label" th:text="#{account.cleanName}"></label>
+                            <input id="account-clean-name" th:field="*{cleanName}" maxlength="30" class="form-control" th:classappend="${#fields.hasErrors('cleanName')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{cleanName}"></div></div>
+                        <div><label for="account-english-name" class="form-label" th:text="#{account.englishName}"></label>
+                            <input id="account-english-name" th:field="*{englishName}" maxlength="50" class="form-control" th:classappend="${#fields.hasErrors('englishName')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{englishName}"></div></div>
+                        <div><label for="account-english-clean-name" class="form-label" th:text="#{account.englishCleanName}"></label>
+                            <input id="account-english-clean-name" th:field="*{englishCleanName}" maxlength="30" class="form-control" th:classappend="${#fields.hasErrors('englishCleanName')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{englishCleanName}"></div></div>
+                        <div><label for="account-remark" class="form-label" th:text="#{account.remark}"></label>
+                            <input id="account-remark" th:field="*{remark}" maxlength="50" class="form-control" th:classappend="${#fields.hasErrors('remark')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{remark}"></div></div>
+                    </div>
+                </section>
+                <section class="content-card">
+                    <div class="card-heading"><h2 th:text="#{account.contactInfo}"></h2></div>
+                    <div class="form-grid">
+                        <div><label for="account-address1" class="form-label" th:text="#{account.address1}"></label><input id="account-address1" th:field="*{address1}" maxlength="50" class="form-control" th:classappend="${#fields.hasErrors('address1')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{address1}"></div></div>
+                        <div><label for="account-address2" class="form-label" th:text="#{account.address2}"></label><input id="account-address2" th:field="*{address2}" maxlength="50" class="form-control" th:classappend="${#fields.hasErrors('address2')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{address2}"></div></div>
+                        <div><label for="account-work-vat" class="form-label" th:text="#{account.workVatNumber}"></label><input id="account-work-vat" th:field="*{workVatNumber}" type="number" min="0" class="form-control" th:classappend="${#fields.hasErrors('workVatNumber')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{workVatNumber}"></div></div>
+                        <div><label for="account-home-phone" class="form-label" th:text="#{account.homePhone}"></label><input id="account-home-phone" th:field="*{homePhone}" maxlength="20" class="form-control" th:classappend="${#fields.hasErrors('homePhone')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{homePhone}"></div></div>
+                        <div><label for="account-work-phone" class="form-label" th:text="#{account.workPhone}"></label><input id="account-work-phone" th:field="*{workPhone}" maxlength="20" class="form-control" th:classappend="${#fields.hasErrors('workPhone')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{workPhone}"></div></div>
+                        <div><label for="account-fax-phone" class="form-label" th:text="#{account.faxPhone}"></label><input id="account-fax-phone" th:field="*{faxPhone}" maxlength="20" class="form-control" th:classappend="${#fields.hasErrors('faxPhone')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{faxPhone}"></div></div>
+                        <div><label for="account-solar-phone" class="form-label" th:text="#{account.solarPhone}"></label><input id="account-solar-phone" th:field="*{solarPhone}" maxlength="20" class="form-control" th:classappend="${#fields.hasErrors('solarPhone')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{solarPhone}"></div></div>
+                    </div>
+                </section>
+                <section class="content-card">
+                    <div class="card-heading"><h2 th:text="#{account.classificationAndRelations}"></h2></div>
+                    <div class="form-grid">
+                        <div><label for="account-type" class="form-label" th:text="#{account.type}"></label><input id="account-type" th:field="*{accountType}" type="number" min="0" max="32767" class="form-control" th:classappend="${#fields.hasErrors('accountType')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{accountType}"></div></div>
+                        <div><label for="account-currency" class="form-label" th:text="#{account.currency}"></label><input id="account-currency" th:field="*{currency}" type="number" min="0" max="32767" class="form-control" th:classappend="${#fields.hasErrors('currency')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{currency}"></div></div>
+                        <div><label for="account-branch" class="form-label" th:text="#{account.branch}"></label><input id="account-branch" th:field="*{branch}" type="number" min="0" max="32767" class="form-control" th:classappend="${#fields.hasErrors('branch')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{branch}"></div></div>
+                        <div><label for="account-father" class="form-label" th:text="#{account.parent}"></label><input id="account-father" th:field="*{fatherNumber}" type="number" min="0" class="form-control" th:classappend="${#fields.hasErrors('fatherNumber')} ? 'is-invalid'"><div class="form-text" th:text="#{account.parentNote}"></div><div class="invalid-feedback" th:errors="*{fatherNumber}"></div></div>
+                        <div><label for="account-child-count" class="form-label" th:text="#{account.declaredChildren}"></label><input id="account-child-count" th:field="*{childCount}" type="number" min="0" max="32767" class="form-control" th:classappend="${#fields.hasErrors('childCount')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{childCount}"></div></div>
+                        <div><label for="account-view-level" class="form-label" th:text="#{account.viewLevel}"></label><input id="account-view-level" th:field="*{viewLevel}" type="number" min="0" max="32767" class="form-control" th:classappend="${#fields.hasErrors('viewLevel')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{viewLevel}"></div></div>
+                    </div>
+                    <div class="form-check mt-3"><input id="account-active" th:field="*{active}" type="checkbox" class="form-check-input"><label for="account-active" class="form-check-label" th:text="#{account.active}"></label></div>
+                    <div class="form-check"><input id="account-detail" th:field="*{detailAccount}" type="checkbox" class="form-check-input"><label for="account-detail" class="form-check-label" th:text="#{account.detailAccount}"></label></div>
+                </section>
+                <section class="content-card">
+                    <div class="card-heading"><h2 th:text="#{account.balances}"></h2></div>
+                    <p class="small text-muted" th:text="#{account.balanceEditNote}"></p>
+                    <div class="form-grid">
+                        <div><label for="account-initial" class="form-label" th:text="#{account.initialBalance}"></label><input id="account-initial" th:field="*{initialBalance}" type="number" step="0.0001" class="form-control" th:classappend="${#fields.hasErrors('initialBalance')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{initialBalance}"></div></div>
+                        <div><label for="account-currency-initial" class="form-label" th:text="#{account.accountCurrencyInitialBalance}"></label><input id="account-currency-initial" th:field="*{accountCurrencyInitialBalance}" type="number" step="0.0001" class="form-control" th:classappend="${#fields.hasErrors('accountCurrencyInitialBalance')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{accountCurrencyInitialBalance}"></div></div>
+                        <div><label for="account-estimated" class="form-label" th:text="#{account.estimatedBalance}"></label><input id="account-estimated" th:field="*{estimatedBalance}" type="number" step="0.0001" class="form-control" th:classappend="${#fields.hasErrors('estimatedBalance')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{estimatedBalance}"></div></div>
+                        <div><label for="account-currency-estimated" class="form-label" th:text="#{account.accountCurrencyEstimatedBalance}"></label><input id="account-currency-estimated" th:field="*{accountCurrencyEstimatedBalance}" type="number" step="0.0001" class="form-control" th:classappend="${#fields.hasErrors('accountCurrencyEstimatedBalance')} ? 'is-invalid'"><div class="invalid-feedback" th:errors="*{accountCurrencyEstimatedBalance}"></div></div>
+                    </div>
+                </section>
+                <div class="form-actions sticky-form-actions">
+                    <button class="btn btn-primary" type="submit" th:text="${editing} ? #{common.save} : #{account.create}"></button>
+                    <a class="btn btn-outline-secondary" th:href="${editing} ? @{/accounts/{groupId}/{number}(groupId=${selectedGroup.id},number=${accountForm.accountNumber})} : @{/accounts(groupId=${selectedGroup.id})}" th:text="#{common.cancel}"></a>
+                </div>
+            </form>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/common :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+module_id,module_name,form_count,method_count,physical_table_count,report_variant_count,implemented_form_count,implemented_report_count
+M01,Chart of Accounts,8,144,2,43,2,0
+M02,General Ledger and Journals,7,113,4,0,0,0
+M03,Financial Statements and Closing,4,56,0,82,0,0
+M04,"Budgets, Cost Centers and Assets",9,99,6,0,0,0
+M05,Inventory and Item Catalog,16,235,10,139,0,0
+M06,Manufacturing and Inventory Valuation,6,86,1,0,0,0
+M07,Sales and Receivables,0,0,0,24,0,0
+M08,Purchasing and Payables,0,0,0,2,0,0
+M09,"Delivery, Quotations and Orders",5,173,4,54,0,0
+M10,Cash and Treasury,6,194,0,24,0,0
+M11,Banking and Cheques,12,141,25,30,0,0
+M12,Currencies and Multi-currency,5,39,3,0,0,0
+M13,Payroll and Employees,1,40,0,8,0,0
+M14,"Tax, VAT and Customs",9,131,2,83,0,0
+M15,POS and Cash Register,7,173,12,8,0,0
+M16,"CRM, Contacts and Notes",4,47,8,15,0,0
+M17,Reporting and Dashboards,6,149,7,69,0,0
+M18,Security and User Administration,7,64,9,8,0,0
+M19,System and Group Configuration,22,389,22,0,4,0
+M20,"Data Migration, Maintenance and Auditing",10,166,2,0,0,0
+M21,Integration and Companion Applications,1,5,0,0,0,0
+M22,Shared UI and Component-library Resources,249,2285,0,0,1,0
+M23,"Native Runtime, RTL and External Imports",0,19295,0,0,0,0
+M24,"Business Partners: Customers, Vendors and Employees",6,92,3,0,0,0
+M25,Shared Invoicing and Document Templates,7,167,3,0,0,0

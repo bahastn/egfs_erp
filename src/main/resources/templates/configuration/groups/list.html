@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" th:dir="${#locale.language == 'ar' ? 'rtl' : 'ltr'}">
+<head th:replace="~{fragments/common :: head(#{group.title})}"></head>
+<body th:with="activePage='configuration'">
+<div class="app-shell">
+    <aside th:replace="~{fragments/common :: sidebar}"></aside>
+    <div class="workspace">
+        <header th:replace="~{fragments/common :: topbar}"></header>
+        <main class="page-content">
+            <div class="page-heading">
+                <div><p class="eyebrow" th:text="#{nav.configuration}"></p><h1 th:text="#{group.title}"></h1></div>
+                <a class="btn btn-primary" th:href="@{/configuration/groups/new}" th:text="#{group.new}"></a>
+            </div>
+            <div class="alert alert-success" th:if="${success != null}" th:text="#{${success}}"></div>
+            <div class="alert alert-danger" th:if="${error != null}" th:text="#{${error}}"></div>
+            <section class="content-card filter-card">
+                <form method="get" th:action="@{/configuration/groups}" class="search-form">
+                    <div>
+                        <label for="group-query" class="form-label" th:text="#{group.search}"></label>
+                        <input id="group-query" name="query" type="search" maxlength="120" class="form-control" th:value="${query}">
+                    </div>
+                    <button class="btn btn-primary" type="submit" th:text="#{account.apply}"></button>
+                    <a class="btn btn-outline-secondary" th:href="@{/configuration/groups}" th:text="#{account.reset}"></a>
+                </form>
+            </section>
+            <section class="content-card">
+                <div class="card-heading"><h2 th:text="#{group.listHeading}"></h2><span class="text-muted" th:text="#{group.results(${groups.size()})}"></span></div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle erp-table">
+                        <thead><tr><th th:text="#{group.code}"></th><th th:text="#{group.name}"></th><th th:text="#{group.subName}"></th><th th:text="#{group.periodDescription}"></th><th th:text="#{group.baseCurrency}"></th><th th:text="#{dashboard.totalAccounts}"></th><th th:text="#{common.actions}"></th></tr></thead>
+                        <tbody>
+                        <tr th:each="item : ${groups}" th:with="group=${item.group}">
+                            <td class="account-number" th:text="${group.code}"></td>
+                            <td><a class="primary-cell" th:href="@{/(groupId=${group.id})}" th:text="${group.name}"></a></td>
+                            <td th:text="${group.subName == null ? '—' : group.subName}"></td>
+                            <td th:text="${group.periodDescription == null ? '—' : group.periodDescription}"></td>
+                            <td th:text="${group.baseCurrency == null ? '—' : group.baseCurrency}"></td>
+                            <td th:text="${item.accountCount}"></td>
+                            <td><div class="table-actions">
+                                <a class="btn btn-sm btn-outline-primary" th:href="@{/configuration/groups/{id}/edit(id=${group.id})}" th:text="#{common.edit}"></a>
+                                <form method="post" th:action="@{/configuration/groups/{id}/delete(id=${group.id})}"
+                                      th:attr="data-confirm=#{group.deleteConfirm}" data-confirm="Delete this business group?">
+                                    <button class="btn btn-sm btn-outline-danger" type="submit" th:disabled="${item.accountCount > 0}" th:text="#{common.delete}"></button>
+                                </form>
+                            </div></td>
+                        </tr>
+                        <tr th:if="${groups.isEmpty()}"><td colspan="7" class="empty-state" th:text="#{group.noResults}"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="small text-muted mb-0" th:text="#{group.deleteRule}"></p>
+            </section>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/common :: scripts}"></div>
+</body>
+</html>

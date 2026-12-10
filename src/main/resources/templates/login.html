@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" th:dir="${#locale.language == 'ar' ? 'rtl' : 'ltr'}">
+<head th:replace="~{fragments/common :: head(#{login.title})}"></head>
+<body class="login-page">
+<main class="login-shell">
+    <section class="login-brand"><span class="brand-mark large">E</span><h1>EGFS-ERP</h1><p th:text="#{app.fullName}"></p></section>
+    <section class="login-card">
+        <h2 th:text="#{login.title}">Sign in</h2><p class="text-muted" th:text="#{login.subtitle}"></p>
+        <div class="alert alert-danger" th:if="${param.error}" th:text="#{login.failed}"></div>
+        <div class="alert alert-success" th:if="${param.logout}" th:text="#{login.loggedOut}"></div>
+        <form th:action="@{/login}" method="post">
+            <div class="mb-3"><label for="username" class="form-label" th:text="#{login.username}"></label>
+                <input id="username" name="username" class="form-control" autocomplete="username" required autofocus></div>
+            <div class="mb-4"><label for="password" class="form-label" th:text="#{login.password}"></label>
+                <input id="password" name="password" type="password" class="form-control" autocomplete="current-password" required></div>
+            <button class="btn btn-primary w-100" type="submit" th:text="#{login.submit}"></button>
+        </form>
+        <div class="login-language"><a th:href="@{/login(lang=en)}">English</a><span>·</span><a th:href="@{/login(lang=ar)}">العربية</a></div>
+    </section>
+</main>
+</body>
+</html>

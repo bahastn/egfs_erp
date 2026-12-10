@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:lang="${#locale.language}" th:dir="${#locale.language == 'ar' ? 'rtl' : 'ltr'}">
+<head th:replace="~{fragments/common :: head(#{account.title})}"></head>
+<body th:with="activePage='accounts'">
+<div class="app-shell">
+    <aside th:replace="~{fragments/common :: sidebar}"></aside>
+    <div class="workspace">
+        <header th:replace="~{fragments/common :: topbar}"></header>
+        <main class="page-content">
+            <div class="alert alert-success" th:if="${success != null}" th:text="#{${success}}"></div>
+            <div class="page-heading">
+                <div><p class="eyebrow" th:text="#{account.reconstructionSlice}"></p><h1 th:text="#{account.heading}">Accounts</h1></div>
+                <div class="d-flex gap-2 align-items-center">
+                    <span class="badge text-bg-primary-subtle" th:if="${selectedGroup != null}" th:text="${selectedGroup.name}"></span>
+                    <a class="btn btn-outline-secondary" th:if="${selectedGroup != null}" th:href="@{/accounts/tree(groupId=${selectedGroup.id})}" th:text="#{account.treeHeading}"></a>
+                    <a class="btn btn-primary" th:if="${selectedGroup != null}" sec:authorize="hasAuthority('ACCOUNT_WRITE')" th:href="@{/accounts/{groupId}/new(groupId=${selectedGroup.id})}" th:text="#{account.new}"></a>
+                </div>
+            </div>
+            <section class="content-card filter-card">
+                <form method="get" th:action="@{/accounts}" class="filter-grid">
+                    <div class="filter-group-select">
+                        <label for="account-group" class="form-label" th:text="#{dashboard.group}">Group</label>
+                        <select id="account-group" name="groupId" class="form-select">
+                            <option value="" th:text="#{dashboard.selectGroup}">Select</option>
+                            <option th:each="group : ${groups}" th:value="${group.id}" th:text="${group.name}"
+                                    th:selected="${selectedGroup != null && selectedGroup.id == group.id}"></option>
+                        </select>
+                    </div>
+                    <div class="filter-query">
+                        <label for="account-query" class="form-label" th:text="#{account.query}">Search text</label>
+                        <input id="account-query" name="query" class="form-control" type="search" maxlength="100" th:value="${query}">
+                    </div>
+                    <div>
+                        <label for="account-field" class="form-label" th:text="#{account.field}">Search by</label>
+                        <select id="account-field" name="field" class="form-select">
+                            <option th:each="fieldOption : ${fields}" th:value="${fieldOption.name()}"
+                                    th:selected="${fieldOption == field}" th:text="#{${'account.field.' + fieldOption.name()}}"></option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="account-sort" class="form-label" th:text="#{account.sortBy}">Sort by</label>
+                        <select id="account-sort" name="sort" class="form-select">
+                            <option th:each="sortOption : ${sorts}" th:value="${sortOption.name()}"
+                                    th:selected="${sortOption == sort}" th:text="#{${'account.sort.' + sortOption.name()}}"></option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="account-direction" class="form-label" th:text="#{account.direction}">Direction</label>
+                        <select id="account-direction" name="direction" class="form-select">
+                            <option value="ASC" th:selected="${direction.name() == 'ASC'}" th:text="#{account.ascending}"></option>
+                            <option value="DESC" th:selected="${direction.name() == 'DESC'}" th:text="#{account.descending}"></option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="account-size" class="form-label" th:text="#{account.pageSize}">Page size</label>
+                        <select id="account-size" name="size" class="form-select">
+                            <option value="10" th:text="10" th:selected="${size == 10}"></option>
+                            <option value="25" th:text="25" th:selected="${size == 25}"></option>
+                            <option value="50" th:text="50" th:selected="${size == 50}"></option>
+                            <option value="100" th:text="100" th:selected="${size == 100}"></option>
+                        </select>
+                    </div>
+                    <div class="form-check filter-active">
+                        <input id="account-active" name="activeOnly" value="true" type="checkbox" class="form-check-input" th:checked="${activeOnly}">
+                        <label for="account-active" class="form-check-label" th:text="#{account.activeOnly}"></label>
+                    </div>
+                    <div class="filter-actions">
+                        <input type="hidden" name="page" value="0">
+                        <button class="btn btn-primary" type="submit" th:text="#{account.apply}"></button>
+                        <a class="btn btn-outline-secondary" th:href="@{/accounts(groupId=${selectedGroup?.id})}" th:text="#{account.reset}"></a>
+                    </div>
+                </form>
+            </section>
+            <div class="alert alert-info" th:if="${groups.isEmpty()}" th:text="#{dashboard.noGroups}"></div>
+            <div class="alert alert-light border" th:if="${!groups.isEmpty() && selectedGroup == null}" th:text="#{account.noGroup}"></div>
+            <section class="content-card" th:if="${selectedGroup != null}">
+                <div class="card-heading">
+                    <h2 th:text="#{account.search}">Search accounts</h2>
+                    <span class="text-muted" th:text="#{account.results(${results.totalElements})}"></span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle erp-table">
+                        <thead><tr>
+                            <th th:text="#{account.number}"></th><th th:text="#{account.name}"></th><th th:text="#{account.englishName}"></th>
+                            <th th:text="#{account.type}"></th><th th:text="#{account.currency}"></th><th class="text-end" th:text="#{account.balance}"></th>
+                            <th class="text-end" th:text="#{account.accountCurrencyBalance}"></th><th th:text="#{account.lastAccounting}"></th><th th:text="#{account.status}"></th>
+                            <th sec:authorize="hasAuthority('ACCOUNT_WRITE')" th:text="#{common.actions}"></th>
+                        </tr></thead>
+                        <tbody>
+                        <tr th:each="account : ${results.content}">
+                            <td class="account-number" th:text="${account.accountNumber}"></td>
+                            <td><a class="primary-cell" th:href="@{/accounts/{groupId}/{accountNumber}(groupId=${selectedGroup.id},accountNumber=${account.accountNumber})}" th:text="${account.name}"></a><small class="d-block text-muted" th:if="${account.remark != null}" th:text="${account.remark}"></small></td>
+                            <td th:text="${account.englishName}"></td><td th:text="${account.accountType}"></td><td th:text="${account.currency}"></td>
+                            <td class="text-end numeric" th:text="${@formats.number(account.balance)}"></td>
+                            <td class="text-end numeric" th:text="${@formats.number(account.accountCurrencyBalance)}"></td>
+                            <td th:text="${@formats.dateTime(account.lastAccountingTransactionAt)}"></td>
+                            <td><span class="status-dot" th:classappend="${account.active != null && account.active} ? 'active' : 'inactive'"></span>
+                                <span th:text="${account.active != null && account.active} ? #{account.active} : #{account.inactive}"></span></td>
+                            <td sec:authorize="hasAuthority('ACCOUNT_WRITE')"><a class="btn btn-sm btn-outline-primary" th:href="@{/accounts/{groupId}/{accountNumber}/edit(groupId=${selectedGroup.id},accountNumber=${account.accountNumber})}" th:text="#{common.edit}"></a></td>
+                        </tr>
+                        <tr th:if="${results.empty}"><td colspan="10" class="empty-state" th:text="#{account.noResults}"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <nav class="pagination-bar" th:if="${results.totalPages > 1}" aria-label="Account result pages">
+                    <a class="btn btn-sm btn-outline-secondary" th:classappend="${results.first} ? 'disabled'" th:text="#{account.previous}"
+                       th:href="@{/accounts(groupId=${selectedGroup.id},query=${query},field=${field},activeOnly=${activeOnly},page=${results.number - 1},size=${size},sort=${sort},direction=${direction})}"></a>
+                    <span th:text="#{account.page(${results.number + 1}, ${results.totalPages})}"></span>
+                    <a class="btn btn-sm btn-outline-secondary" th:classappend="${results.last} ? 'disabled'" th:text="#{account.next}"
+                       th:href="@{/accounts(groupId=${selectedGroup.id},query=${query},field=${field},activeOnly=${activeOnly},page=${results.number + 1},size=${size},sort=${sort},direction=${direction})}"></a>
+                </nav>
+            </section>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/common :: scripts}"></div>
+</body>
+</html>

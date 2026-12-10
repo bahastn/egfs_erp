@@ -1,0 +1,22 @@
+[Unit]
+Description=EGFS ERP
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=egfs-erp
+Group=egfs-erp
+EnvironmentFile=/etc/egfs-erp/egfs-erp.env
+WorkingDirectory=/opt/egfs-erp
+ExecStart=/usr/bin/java -jar /opt/egfs-erp/current/egfs-erp.jar
+SuccessExitStatus=143
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/egfs-erp /var/log/egfs-erp
+
+[Install]
+WantedBy=multi-user.target

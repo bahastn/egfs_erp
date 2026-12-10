@@ -1,0 +1,13 @@
+spring:
+  thymeleaf:
+    cache: true
+  jpa:
+    show-sql: false
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true
+logging:
+  level:
+    com.egfs.erp: info
