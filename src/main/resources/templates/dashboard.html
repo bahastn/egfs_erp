@@ -23,8 +23,22 @@
                     <noscript><button class="btn btn-secondary" type="submit" th:text="#{account.apply}">Apply</button></noscript>
                 </div>
             </form>
-            <div class="alert alert-info" th:if="${groups.isEmpty()}" th:text="#{dashboard.noGroups}"></div>
+            <div class="alert alert-info d-flex justify-content-between align-items-center gap-3" th:if="${groups.isEmpty()}">
+                <span th:text="#{dashboard.noGroups}"></span>
+                <a class="btn btn-sm btn-primary text-nowrap" sec:authorize="hasAuthority('GROUP_WRITE')" th:href="@{/configuration/groups/new}" th:text="#{group.new}"></a>
+            </div>
             <div class="alert alert-light border" th:if="${!groups.isEmpty() && selectedGroup == null}" th:text="#{dashboard.chooseGroup}"></div>
+            <section class="content-card" th:if="${groupInfo != null}">
+                <div class="card-heading"><h2 th:text="#{group.generalSettings}"></h2></div>
+                <dl class="detail-list">
+                    <div th:if="${groupInfo.legacyGroupId != null}"><dt th:text="#{group.legacyGroupId}"></dt><dd th:text="${groupInfo.legacyGroupId}"></dd></div>
+                    <div><dt th:text="#{group.name}"></dt><dd th:text="${groupInfo.name}"></dd></div>
+                    <div th:if="${groupInfo.subName != null}"><dt th:text="#{group.subName}"></dt><dd th:text="${groupInfo.subName}"></dd></div>
+                    <div th:if="${groupInfo.address1 != null}"><dt th:text="#{group.address1}"></dt><dd th:text="${groupInfo.address1}"></dd></div>
+                    <div th:if="${groupInfo.address2 != null}"><dt th:text="#{group.address2}"></dt><dd th:text="${groupInfo.address2}"></dd></div>
+                    <div th:if="${groupInfo.poBox != null}"><dt th:text="#{group.poBox}"></dt><dd th:text="${groupInfo.poBox}"></dd></div>
+                </dl>
+            </section>
             <th:block th:if="${statistics != null}">
                 <section class="metric-grid" aria-label="Account totals">
                     <article class="metric-card"><span th:text="#{dashboard.totalAccounts}">Total</span><strong th:text="${statistics.totalAccounts}">0</strong></article>

@@ -8,7 +8,7 @@
         <header th:replace="~{fragments/common :: topbar}"></header>
         <main class="page-content">
             <div class="page-heading">
-                <div><p class="eyebrow" th:text="#{account.readOnly}"></p><h1 th:text="#{account.treeHeading}"></h1></div>
+                <div><p class="eyebrow" th:text="#{account.reconstructionSlice}"></p><h1 th:text="#{account.treeHeading}"></h1></div>
                 <div class="d-flex gap-2 align-items-center">
                     <span class="badge text-bg-primary-subtle" th:if="${selectedGroup != null}" th:text="${selectedGroup.name}"></span>
                     <a class="btn btn-outline-secondary" th:href="@{/accounts(groupId=${selectedGroup?.id})}" th:text="#{account.backToSearch}"></a>

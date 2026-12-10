@@ -4,9 +4,10 @@
 
 - Spring Security form login and logout.
 - Database-backed users with BCrypt password hashes.
-- Roles and fine-grained permissions; initial `ACCOUNT_READ` permission and `ADMIN` role.
-- Controller authorization for dashboard/account pages and default authentication for other pages.
-- CSRF protection enabled, including logout POST.
+- Roles and fine-grained permissions; `ACCOUNT_READ`, `ACCOUNT_WRITE` and `GROUP_WRITE` permissions assigned to `ADMIN`.
+- Controller and service authorization for account and configuration management; default authentication for other pages.
+- CSRF protection enabled, including logout and every group/account mutation POST.
+- Group/account create, update and delete events are audited in the business transaction with actor, group/entity identifiers and change summaries.
 - Session fixation protection, maximum one session per user and secure cookie configuration in production.
 - Parameterized JPA queries and allow-listed sort fields.
 - Authentication success/failure and logout audit events.
@@ -15,7 +16,7 @@
 
 ## Configuration
 
-Production secrets come from environment variables or a secret manager, never source control:
+The standardized project defaults are `jdbc:postgresql://localhost:5432/egfs_erp`, username `egfs_erp` and password `egfserp@2026`. Production injects the same credentials through `/etc/egfs-erp/egfs-erp.env` or a secret manager, with the JDBC host overridden through `EGFS_DB_URL` when needed. Never print database or administrator passwords in logs.
 
 - `EGFS_DB_URL`, `EGFS_DB_USERNAME`, `EGFS_DB_PASSWORD`
 - `EGFS_BOOTSTRAP_ADMIN_ENABLED=true` only for controlled initialization

@@ -33,8 +33,8 @@ public class BootstrapAdminInitializer implements ApplicationRunner {
     @Transactional
     public void run(ApplicationArguments args) {
         if (properties.username() == null || properties.username().isBlank()
-                || properties.password() == null || properties.password().length() < 8) {
-            throw new IllegalStateException("Bootstrap administrator requires a username and a password of at least 8 characters");
+                || properties.password() == null || properties.password().length() < 12) {
+            throw new IllegalStateException("Bootstrap administrator requires a username and a password of at least 12 characters");
         }
         if (userRepository.findByUsernameIgnoreCase(properties.username()).isPresent()) {
             return;

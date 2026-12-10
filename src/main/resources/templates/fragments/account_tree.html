@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <body>
 <ul th:fragment="nodes(nodes,groupId)" class="account-tree-list">
     <li th:each="node : ${nodes}">
@@ -12,6 +12,8 @@
                 <span class="tree-balance numeric" th:text="${@formats.number(node.balance)}"></span>
                 <span class="tree-child-count" th:if="${node.declaredChildCount != null}"
                       th:text="#{account.childrenCount(${node.declaredChildCount})}"></span>
+                <a class="btn btn-sm btn-outline-secondary" sec:authorize="hasAuthority('ACCOUNT_WRITE')"
+                   th:href="@{/accounts/{groupId}/new(groupId=${groupId},fatherNumber=${node.accountNumber})}" th:text="#{account.addChild}"></a>
             </summary>
             <ul th:if="${!node.children.isEmpty()}" th:replace="~{fragments/account_tree :: nodes(${node.children}, ${groupId})}"></ul>
         </details>

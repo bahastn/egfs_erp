@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" th:dir="${#locale.language == 'ar' ? 'rtl' : 'ltr'}">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:lang="${#locale.language}" th:dir="${#locale.language == 'ar' ? 'rtl' : 'ltr'}">
 <head th:replace="~{fragments/common :: head(#{account.detailsTitle})}"></head>
 <body th:with="activePage='accounts'">
 <div class="app-shell">
@@ -7,11 +7,18 @@
     <div class="workspace">
         <header th:replace="~{fragments/common :: topbar}"></header>
         <main class="page-content">
+            <div class="alert alert-success" th:if="${success != null}" th:text="#{${success}}"></div>
+            <div class="alert alert-danger" th:if="${error != null}" th:text="#{${error}}"></div>
             <div class="page-heading">
-                <div><p class="eyebrow" th:text="#{account.readOnly}"></p><h1><span th:text="${account.accountNumber}"></span> · <span th:text="${account.name}"></span></h1></div>
-                <div class="d-flex gap-2">
+                <div><p class="eyebrow" th:text="#{account.reconstructionSlice}"></p><h1><span th:text="${account.accountNumber}"></span> · <span th:text="${account.name}"></span></h1></div>
+                <div class="d-flex gap-2 flex-wrap">
                     <a class="btn btn-outline-secondary" th:href="@{/accounts(groupId=${selectedGroup.id})}" th:text="#{account.backToSearch}"></a>
-                    <a class="btn btn-primary" th:href="@{/accounts/tree(groupId=${selectedGroup.id})}" th:text="#{account.treeHeading}"></a>
+                    <a class="btn btn-outline-secondary" th:href="@{/accounts/tree(groupId=${selectedGroup.id})}" th:text="#{account.treeHeading}"></a>
+                    <a class="btn btn-outline-primary" sec:authorize="hasAuthority('ACCOUNT_WRITE')" th:href="@{/accounts/{groupId}/new(groupId=${selectedGroup.id},fatherNumber=${account.accountNumber})}" th:text="#{account.addChild}"></a>
+                    <a class="btn btn-primary" sec:authorize="hasAuthority('ACCOUNT_WRITE')" th:href="@{/accounts/{groupId}/{accountNumber}/edit(groupId=${selectedGroup.id},accountNumber=${account.accountNumber})}" th:text="#{common.edit}"></a>
+                    <form method="post" sec:authorize="hasAuthority('ACCOUNT_WRITE')" th:action="@{/accounts/{groupId}/{accountNumber}/delete(groupId=${selectedGroup.id},accountNumber=${account.accountNumber})}" th:attr="data-confirm=#{account.deleteConfirm}">
+                        <button class="btn btn-outline-danger" type="submit" th:disabled="${!details.children.isEmpty()}" th:title="${!details.children.isEmpty()} ? #{account.deleteRule}" th:text="#{common.delete}"></button>
+                    </form>
                 </div>
             </div>
             <div class="mb-3">

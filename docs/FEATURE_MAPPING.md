@@ -59,11 +59,15 @@ The generator asserts exactly 407 forms, 24,283 methods, 123 physical tables and
 
 | Original feature | Original evidence | EGFS-ERP target | Status |
 |---|---|---|---|
-| Accounts index/search | Commands 2 and 3; `TAccountsForm`; `TAccZoomForm`; `Accounts.DB`; search selector and sort metadata | `AccountSearchController`, `AccountSearchService`, `Account`, `AccountRepository`, `accounting/accounts/search` | Read-only slice tested |
-| Account detail review | `TAccountsForm` data fields, parent/child panels and balance metadata | `AccountDetailsController`, `AccountDetailsService`, `accounting/accounts/details` | Partial read-only detail tested; most original tabs/actions open |
-| Account hierarchy | Command 10; `TTreeSelectAccountForm`; `FatherNo`, `ChildsCount`, `ViewLevel`; `1.QRC` root filter | `AccountHierarchyController`, `AccountHierarchyService`, `accounting/accounts/tree` | Read-only tree, expand/collapse, orphan/cycle reporting tested |
+| Accounts index/search | Commands 2 and 3; `TAccountsForm`; `TAccZoomForm`; `Accounts.DB`; search selector and sort metadata | `AccountSearchController`, `AccountSearchService`, `Account`, `AccountRepository`, `accounting/accounts/search` | Read slice tested |
+| Account detail review | `TAccountsForm` data fields, parent/child panels and balance metadata | `AccountDetailsController`, `AccountDetailsService`, `accounting/accounts/details` | Partial detail tested; most original tabs/actions open |
+| Account hierarchy | Command 10; `TTreeSelectAccountForm`; `FatherNo`, `ChildsCount`, `ViewLevel`; `1.QRC` root filter | `AccountHierarchyController`, `AccountHierarchyService`, `accounting/accounts/tree` | Tree, expand/collapse, add-child navigation and orphan/cycle reporting tested |
+| Empty-group configuration | `TNewGroupForm` empty-group option; `TSelectGroupForm` search/select/list controls | `BusinessGroupController`, `BusinessGroupService`, `BusinessGroup`, `configuration/groups/list` and `form` | User-supplied empty-group CRUD/search/select tested; copy/example/backup open |
+| GroupInfo general information | `TGroupSettingsForm.DataSource=DM.GroupInfo`; general-info field bindings; 227-field physical schema | V6, `BusinessGroupForm`, existing group create/edit form | Evidenced general-information fields implemented without defaults; other settings, lifecycle and original runtime parity open |
+| Group selector display | `TSelectGroupForm.FormShow@0x8eddc0` constructs name, secondary-name, financial-period and folder columns | Existing group list additionally renders secondary name and financial period | Bounded display slice tested on native PostgreSQL; folder path, cache/discovery, tree/sort and runtime parity open |
+| Main-window GroupInfo synchronization | `TDM.GroupInfoAfterOpen@0xaf8c9c`; `FUN_009e8ee4@0x9e8ee4` copies six values | `GroupInfoCompatibilityService`, selected-group card in `dashboard` | Six-field compatibility slice implemented and target-tested; MainForm startup, dynamic menus, truncated FormShow branch and runtime parity open |
 | Account balance display | `TAccountsForm.QueryCalcFields` at `0x9c1f70`; trial-balance `10.QRC` | `AccountBalanceCalculator`, account view DTO | Implemented algebra; legacy float/runtime parity open |
-| Account create/edit/delete | Command 1, account form methods and shared base forms | Not yet implemented | Open |
+| Account create/edit/delete | Command 1, account form methods and shared base forms | `AccountManagementController`, `AccountManagementService`, `AccountForm`, `accounting/accounts/form` | Current 31-field CRUD, add-child navigation, validation, authorization and audit tested; full original lifecycle/tabs open |
 | Command permissions | 335 command IDs and 336 defaults | Modern permission model | Legacy mapping unresolved |
 | Reports | 589 QR2 variants, QRC/QRI and report operations | JasperReports catalog | Not implemented |
 

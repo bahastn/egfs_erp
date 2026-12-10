@@ -21,12 +21,15 @@
         <a sec:authorize="hasAuthority('ACCOUNT_READ')" th:href="@{/accounts(groupId=${selectedGroup?.id})}" th:classappend="${activePage == 'accounts'} ? 'active'">
             <span class="nav-icon" aria-hidden="true">≡</span><span th:text="#{nav.accounts}">Accounts</span>
         </a>
+        <a sec:authorize="hasAuthority('GROUP_WRITE')" th:href="@{/configuration/groups}" th:classappend="${activePage == 'configuration'} ? 'active'">
+            <span class="nav-icon" aria-hidden="true">⚙</span><span th:text="#{nav.configuration}">Configuration</span>
+        </a>
     </nav>
     <div class="sidebar-foot">EGFS-ERP · Java 21</div>
 </aside>
 <header th:fragment="topbar" class="topbar">
     <button class="icon-button d-lg-none" type="button" id="sidebar-toggle" th:aria-label="#{nav.openMenu}">☰</button>
-    <form class="global-search" th:action="@{/accounts}" method="get" role="search" th:attr="data-suggestions-url=@{/accounts/suggestions}">
+    <form class="global-search" th:action="@{/accounts}" method="get" role="search" sec:authorize="hasAuthority('ACCOUNT_READ')" th:attr="data-suggestions-url=@{/accounts/suggestions}">
         <input type="hidden" name="groupId" th:if="${selectedGroup != null}" th:value="${selectedGroup.id}">
         <label class="visually-hidden" for="global-query" th:text="#{nav.search}">Search</label>
         <input id="global-query" name="query" type="search" maxlength="100" autocomplete="off"

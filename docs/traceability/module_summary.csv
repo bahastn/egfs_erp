@@ -17,7 +17,7 @@ M15,POS and Cash Register,7,173,12,8,0,0
 M16,"CRM, Contacts and Notes",4,47,8,15,0,0
 M17,Reporting and Dashboards,6,149,7,69,0,0
 M18,Security and User Administration,7,64,9,8,0,0
-M19,System and Group Configuration,22,389,22,0,0,0
+M19,System and Group Configuration,22,389,22,0,4,0
 M20,"Data Migration, Maintenance and Auditing",10,166,2,0,0,0
 M21,Integration and Companion Applications,1,5,0,0,0,0
 M22,Shared UI and Component-library Resources,249,2285,0,0,1,0

@@ -34,43 +34,44 @@ The account `FatherNo` self-reference is a confirmed application-level relation 
 - Flyway V2: business groups and the initial account read model.
 - Flyway V3: `ChildsCount` and `ViewLevel` hierarchy fields.
 - Flyway V4: restart role/permission identity sequences at 2 after V1's explicit seed IDs. PostgreSQL `INSERT ... RETURNING id` tests confirmed generated IDs above 1.
-- Account columns preserve 31 original search/detail/balance/hierarchy fields, including `ChildsCount` and `ViewLevel`; the remaining source columns stay in the migration plan.
+- Flyway V5: add `GROUP_WRITE` and `ACCOUNT_WRITE` permissions and assign them to `ADMIN`; no business group, account, currency or configuration data is seeded.
+- Flyway V6: add nullable target columns for the directly evidenced GroupInfo general-information fields, including original-style numeric percentages as `DOUBLE PRECISION`; no defaults or legacy configuration values are inserted.
+- Account columns preserve 31 original search/detail/balance/hierarchy fields, including `ChildsCount` and `ViewLevel`; the remaining source columns stay in the migration plan. Current-field account CRUD and empty-group CRUD are validated on PostgreSQL.
 - Indexes cover group/name, English name, work/tax number and parent account candidates.
 
 Only `EmptyDataFiles/Accounts.DB` has an initial target entity. The other 122 physical source tables remain planned, not migrated.
 
 ## PostgreSQL validation performed
 
-Native PostgreSQL **16.16** was started through test-scoped Zonky Embedded Postgres 2.2.3 binaries. Fresh databases `egfs_accounts_service` and `egfs_accounts_http` were created in a temporary cluster under `target`; no existing database was connected to and no production/destructive database operation was performed.
+Native PostgreSQL **16.16** is started through test-scoped Zonky Embedded Postgres 2.2.3 binaries. Fresh isolated databases are created in a temporary cluster under `target`, including `egfs_test_application`, `egfs_test_management`, `egfs_test_hierarchy`, `egfs_test_search`, `egfs_test_provisioning`, `egfs_accounts_service` and `egfs_accounts_http`. Each is owned by `egfs_erp`; the required role/password is used, and the default Zonky `user=postgres` URL parameter is removed. No existing or production database is connected to and no production/destructive operation is performed.
 
-Flyway applied V1–V4 in order on both fresh databases. Hibernate schema validation, identity generation, numeric mappings, the group/account unique constraint, all current Accounts service workflows and 42 real HTTP requests passed. The test data directory was cleaned at JVM shutdown. PostgreSQL binaries are test dependencies and are not packaged into the application JAR.
+All current migrations V1–V6 pass with Hibernate schema validation, identity generation, numeric mappings, group/account unique constraints, account read/CRUD services and real HTTP group/account management requests. `DatabaseConfigurationIntegrationTest` checks runtime profile defaults, actual role ownership/login/create privileges, repeated provisioning and Flyway. `DevelopmentProfileStartupIntegrationTest` and `ProductionProfileConfigurationIntegrationTest` verify actual `dev`/`prod` startup/configuration on separate isolated databases. Test data directories are cleaned at JVM shutdown. PostgreSQL binaries are test dependencies and are not packaged into the application JAR.
 
 This validates the current target schema on PostgreSQL, not legacy runtime parity. Fixtures are synthetic values derived from recovered fields/rules; type and currency codes have no asserted legacy meaning. An upgrade rehearsal on a populated V3 database and validation with real migrated Paradox records remain open.
 
-## Persistent development PostgreSQL configuration
+## Standard persistent PostgreSQL configuration
 
-Automated tests do not require a system PostgreSQL installation. For persistent development, install PostgreSQL 16 using the official installer for the host OS. On an Ubuntu release with the PostgreSQL 16 package configured, the setup is:
+All runtime profiles use database/user `egfs_erp` and password `egfserp@2026`, with default JDBC URL `jdbc:postgresql://localhost:5432/egfs_erp`. `application-prod.yml` inherits the shared values. The complete JDBC host remains configurable through `EGFS_DB_URL`.
+
+Automated tests do not require a system PostgreSQL installation and never use the production database. For persistent development, install PostgreSQL 16 using the official host installer, then run the idempotent provisioning script with an administrator connection:
 
 ```bash
-sudo apt update
-sudo apt install postgresql-16
-sudo -u postgres psql
+export PGHOST=localhost
+export PGPORT=5432
+export PGUSER=postgres
+export PGPASSWORD='<administrator-password>'
+bash tools/db/provision-postgres.sh
 ```
 
-Create only a new development role/database in the `psql` session, using a locally generated password:
+PowerShell uses `.\tools\db\provision-postgres.ps1`. The SQL creates the role/database only when missing, sets the required password/ownership and grants database privileges. It contains no `DROP` or recreation operation and must be reviewed before any production run.
 
-```sql
-CREATE ROLE egfs_erp_dev LOGIN PASSWORD '<development-password>';
-CREATE DATABASE egfs_erp_dev OWNER egfs_erp_dev;
-```
-
-Then configure Git Bash without storing the password in source control:
+Start development with the standardized settings:
 
 ```bash
 export SPRING_PROFILES_ACTIVE=dev
-export EGFS_DB_URL=jdbc:postgresql://localhost:5432/egfs_erp_dev
-export EGFS_DB_USERNAME=egfs_erp_dev
-export EGFS_DB_PASSWORD='<development-password>'
+export EGFS_DB_URL=jdbc:postgresql://localhost:5432/egfs_erp
+export EGFS_DB_USERNAME=egfs_erp
+export EGFS_DB_PASSWORD=egfserp@2026
 export EGFS_BOOTSTRAP_ADMIN_ENABLED=true
 export EGFS_ADMIN_USERNAME=admin
 export EGFS_ADMIN_PASSWORD='<at-least-12-character-development-password>'
@@ -78,7 +79,7 @@ export JAVA_HOME='C:\Castle\EGFS-ERP\.tooling\jdk-21.0.13.1+2'
 bash ./mvnw spring-boot:run
 ```
 
-`application-dev.yml` defaults to `egfs_erp_dev` and the same environment-variable names. Flyway runs automatically at startup and Hibernate validates rather than creates/alters the schema. Disable bootstrap administration after the first controlled login. Never point development settings at an existing production database.
+Flyway runs automatically and Hibernate validates rather than creates/alters the schema. Disable bootstrap administration after the first controlled login. Tests register only isolated databases in a disposable cluster, with the same role/password, so standardization does not weaken production isolation.
 
 ## Separate Paradox migration utility
 

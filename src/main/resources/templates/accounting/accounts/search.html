@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" th:dir="${#locale.language == 'ar' ? 'rtl' : 'ltr'}">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:lang="${#locale.language}" th:dir="${#locale.language == 'ar' ? 'rtl' : 'ltr'}">
 <head th:replace="~{fragments/common :: head(#{account.title})}"></head>
 <body th:with="activePage='accounts'">
 <div class="app-shell">
@@ -7,11 +7,13 @@
     <div class="workspace">
         <header th:replace="~{fragments/common :: topbar}"></header>
         <main class="page-content">
+            <div class="alert alert-success" th:if="${success != null}" th:text="#{${success}}"></div>
             <div class="page-heading">
-                <div><p class="eyebrow" th:text="#{account.readOnly}">Read-only</p><h1 th:text="#{account.heading}">Accounts</h1></div>
+                <div><p class="eyebrow" th:text="#{account.reconstructionSlice}"></p><h1 th:text="#{account.heading}">Accounts</h1></div>
                 <div class="d-flex gap-2 align-items-center">
                     <span class="badge text-bg-primary-subtle" th:if="${selectedGroup != null}" th:text="${selectedGroup.name}"></span>
                     <a class="btn btn-outline-secondary" th:if="${selectedGroup != null}" th:href="@{/accounts/tree(groupId=${selectedGroup.id})}" th:text="#{account.treeHeading}"></a>
+                    <a class="btn btn-primary" th:if="${selectedGroup != null}" sec:authorize="hasAuthority('ACCOUNT_WRITE')" th:href="@{/accounts/{groupId}/new(groupId=${selectedGroup.id})}" th:text="#{account.new}"></a>
                 </div>
             </div>
             <section class="content-card filter-card">
@@ -82,6 +84,7 @@
                             <th th:text="#{account.number}"></th><th th:text="#{account.name}"></th><th th:text="#{account.englishName}"></th>
                             <th th:text="#{account.type}"></th><th th:text="#{account.currency}"></th><th class="text-end" th:text="#{account.balance}"></th>
                             <th class="text-end" th:text="#{account.accountCurrencyBalance}"></th><th th:text="#{account.lastAccounting}"></th><th th:text="#{account.status}"></th>
+                            <th sec:authorize="hasAuthority('ACCOUNT_WRITE')" th:text="#{common.actions}"></th>
                         </tr></thead>
                         <tbody>
                         <tr th:each="account : ${results.content}">
@@ -93,8 +96,9 @@
                             <td th:text="${@formats.dateTime(account.lastAccountingTransactionAt)}"></td>
                             <td><span class="status-dot" th:classappend="${account.active != null && account.active} ? 'active' : 'inactive'"></span>
                                 <span th:text="${account.active != null && account.active} ? #{account.active} : #{account.inactive}"></span></td>
+                            <td sec:authorize="hasAuthority('ACCOUNT_WRITE')"><a class="btn btn-sm btn-outline-primary" th:href="@{/accounts/{groupId}/{accountNumber}/edit(groupId=${selectedGroup.id},accountNumber=${account.accountNumber})}" th:text="#{common.edit}"></a></td>
                         </tr>
-                        <tr th:if="${results.empty}"><td colspan="9" class="empty-state" th:text="#{account.noResults}"></td></tr>
+                        <tr th:if="${results.empty}"><td colspan="10" class="empty-state" th:text="#{account.noResults}"></td></tr>
                         </tbody>
                     </table>
                 </div>

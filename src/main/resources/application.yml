@@ -4,7 +4,8 @@ spring:
   datasource:
     url: ${EGFS_DB_URL:jdbc:postgresql://localhost:5432/egfs_erp}
     username: ${EGFS_DB_USERNAME:egfs_erp}
-    password: ${EGFS_DB_PASSWORD:egfs_erp@2026}
+    password: ${EGFS_DB_PASSWORD:egfserp@2026}
+    driver-class-name: org.postgresql.Driver
   jpa:
     open-in-view: false
     hibernate:
@@ -42,7 +43,7 @@ egfs:
     number-pattern: ${EGFS_NUMBER_PATTERN:#,##0.00##}
   security:
     bootstrap-admin:
-      enabled: ${EGFS_BOOTSTRAP_ADMIN_ENABLED:true}
+      enabled: ${EGFS_BOOTSTRAP_ADMIN_ENABLED:false}
       username: ${EGFS_ADMIN_USERNAME:admin}
-      password: ${EGFS_ADMIN_PASSWORD:admin123}
+      password: ${EGFS_ADMIN_PASSWORD:}
       display-name: ${EGFS_ADMIN_DISPLAY_NAME:System Administrator}

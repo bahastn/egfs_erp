@@ -19,7 +19,7 @@ Static metadata is not runtime proof. A feature is marked implemented only for t
 | Database | PostgreSQL 16 or newer; production migrations through Flyway only |
 | UI | Thymeleaf, HTML5, CSS3, Bootstrap 5.3.8, JavaScript/Fetch, Chart.js 4.6.3 through WebJars |
 | Reporting | JasperReports 7.1.1; PDF and XLS exporters, browser print flow |
-| Tests | JUnit 5, Mockito, Spring Boot Test, H2 slice tests, native PostgreSQL 16.16 tests through Zonky Embedded Postgres 2.2.3, and Testcontainers 1.21.4 for optional Docker verification |
+| Tests | JUnit 5, Mockito, Spring Boot Test, native PostgreSQL 16.16 tests through Zonky Embedded Postgres 2.2.3, and Testcontainers 1.21.4 for optional Docker verification |
 | Runtime | Embedded Tomcat; Ubuntu, Nginx, systemd and HTTPS in production |
 
 Versions are pinned in `pom.xml`; Boot-managed versions above were confirmed from the resolved dependency build. Other transitive versions remain available from the effective POM rather than being copied here without verification.
@@ -122,7 +122,7 @@ The base layout provides responsive sidebar/top navigation, global search, alert
 
 1. Account search/read model (implemented).
 2. Account detail and hierarchy read model (implemented; original actions remain open).
-3. Account create/edit lifecycle and permissions.
+3. Account create/edit/delete lifecycle for currently migrated fields, add-child navigation and permissions (implemented; additional fields/tabs and original lifecycle parity remain open).
 4. Journal documents and balanced posting.
 5. Items/stores and stock documents.
 6. Shared invoices and their accounting/stock effects.
@@ -148,10 +148,10 @@ Produce the executable JAR and validate Ubuntu/PostgreSQL/Nginx/systemd/HTTPS, b
 | Priority | Workflow | Main evidence | Current state |
 |---|---|---|---|
 | P0 | Authenticate and authorize commands | Users, privileges, command dispatcher | Modern foundation only; legacy semantics open |
-| P0 | Open/select business group | Group forms, GroupInfo and paths | Data model only |
-| P1 | Search and review accounts | Commands 2/3, TAccountsForm, TAccZoomForm | Search and detail read-only slices implemented |
+| P0 | Open/select business group | Group forms, GroupInfo and paths | Empty-group CRUD, search and selection implemented; filesystem/copy/general settings open |
+| P1 | Search and review accounts | Commands 2/3, TAccountsForm, TAccZoomForm | Search and detail slices implemented; current-field CRUD also tested |
 | P1 | Review account hierarchy | Command 10, TTreeSelectAccountForm and FatherNo evidence | Read-only hierarchy implemented; original actions open |
-| P2 | Create/edit chart hierarchy | Commands 1/10 and account methods | Pending |
+| P2 | Create/edit chart hierarchy | Commands 1/10 and account methods | Current migrated fields and add-child navigation implemented; full legacy lifecycle/fields open |
 | P2 | Enter and post balanced journals | Commands 4/5/11/12 | Pending |
 | P3 | Item/store setup and stock movement | Commands 21–29 | Pending |
 | P3 | Invoice lifecycle with VAT and stock/account effects | Commands 61–72 and invoice scripts | Pending |

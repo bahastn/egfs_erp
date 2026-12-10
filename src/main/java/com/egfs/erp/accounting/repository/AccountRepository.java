@@ -19,6 +19,8 @@ public interface AccountRepository extends JpaRepository<Account, Long>, JpaSpec
 
     Optional<Account> findByGroupIdAndAccountNumber(Long groupId, Long accountNumber);
 
+    boolean existsByGroupIdAndAccountNumber(Long groupId, Long accountNumber);
+
     List<Account> findAllByGroupIdOrderByAccountNumber(Long groupId);
 
     List<Account> findByGroupIdAndFatherNumberOrderByAccountNumber(Long groupId, Long fatherNumber);

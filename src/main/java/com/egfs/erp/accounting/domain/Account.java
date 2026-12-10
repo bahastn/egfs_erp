@@ -154,6 +154,7 @@ public class Account {
     public LocalDateTime getLastAccountingTransactionAt() { return lastAccountingTransactionAt; }
     public LocalDateTime getLastStockTransactionAt() { return lastStockTransactionAt; }
 
+    public void setName(String value) { name = value; }
     public void setCleanName(String value) { cleanName = value; }
     public void setEnglishCleanName(String value) { englishCleanName = value; }
     public void setEnglishName(String value) { englishName = value; }

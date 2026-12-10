@@ -16,13 +16,15 @@ Run database-specific Testcontainers verification in CI before release. Do not d
 
 ## PostgreSQL
 
-Create a dedicated login and database using site-specific secret handling:
+Use the standardized role/database and idempotent provisioning script, after reviewing the target host and obtaining an administrator connection:
 
-```sql
-CREATE DATABASE egfs_erp;
+```bash
+bash tools/db/provision-postgres.sh
 ```
 
-The application login owns only the required application schema/objects. Backups use a separate least-privilege backup role where practical. Store credentials in `/etc/egfs-erp/egfs-erp.env` with mode `0600`, owned by root or the service administrator.
+The script creates `egfs_erp` role/database only when missing, sets password `egfserp@2026`, assigns ownership and grants database privileges. It never drops or recreates an existing database. Role ownership supplies the schema/migration privileges required by Flyway. Production uses the same database name and role as development; only the JDBC host is environment-specific.
+
+Store credentials in `/etc/egfs-erp/egfs-erp.env` with mode `0600`, owned by root or the service administrator. Start from `deploy/egfs-erp.env.example` and keep passwords out of logs.
 
 Required environment:
 
@@ -30,7 +32,7 @@ Required environment:
 SPRING_PROFILES_ACTIVE=prod
 EGFS_DB_URL=jdbc:postgresql://127.0.0.1:5432/egfs_erp
 EGFS_DB_USERNAME=egfs_erp
-EGFS_DB_PASSWORD=<secret>
+EGFS_DB_PASSWORD=egfserp@2026
 EGFS_ADMIN_USERNAME=<initial-admin>
 EGFS_ADMIN_PASSWORD=<initial-secret>
 EGFS_BOOTSTRAP_ADMIN_ENABLED=false
@@ -40,7 +42,7 @@ Flyway migrates on startup. For large upgrades, backup first, review migration c
 
 ## systemd
 
-Use a dedicated `egfs-erp` system user and the generated `deploy/systemd/egfs-erp.service` unit when Stage G is implemented. Essential settings:
+Use a dedicated `egfs-erp` system user and the supplied `deploy/systemd/egfs-erp.service` unit. Essential settings:
 
 ```ini
 [Service]
@@ -75,7 +77,7 @@ Automated PostgreSQL backups must use `pg_dump`/`pg_basebackup` as appropriate, 
 4. Apply documented retention without deleting the last known-good recovery point.
 5. Alert on failure.
 
-A backup is not considered valid until restore is rehearsed. Test `pg_restore` into an isolated database and run row-count/financial reconciliation.
+A backup is not considered valid until restore is rehearsed. Test `pg_restore` into an isolated database and run row-count/financial reconciliation. Never drop or overwrite the production database during rehearsal, and do not print the role password in logs.
 
 ## Upgrade and rollback
 
