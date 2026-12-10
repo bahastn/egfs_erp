@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" th:dir="${#locale.language == 'ar' ? 'rtl' : 'ltr'}">
+<head th:replace="~{fragments/common :: head(#{error.title})}"></head>
+<body class="error-page">
+<main class="error-card">
+    <span class="brand-mark large">E</span><p class="eyebrow">EGFS-ERP</p><h1 th:text="#{error.title}"></h1>
+    <p th:text="#{error.message}"></p><p class="text-muted" th:if="${status != null}"><span th:text="#{error.status}"></span>: <strong th:text="${status}"></strong></p>
+    <a class="btn btn-primary" th:href="@{/}" th:text="#{error.back}"></a>
+</main>
+</body>
+</html>

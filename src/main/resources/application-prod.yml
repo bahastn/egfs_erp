@@ -1,0 +1,19 @@
+spring:
+  thymeleaf:
+    cache: true
+  jpa:
+    show-sql: false
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true
+logging:
+  level:
+    com.egfs.erp: info
+egfs:
+  security:
+    bootstrap-admin:
+      enabled: ${EGFS_BOOTSTRAP_ADMIN_ENABLED:true}
+      username: ${EGFS_ADMIN_USERNAME:admin}
+      password: ${EGFS_ADMIN_PASSWORD:admin123}

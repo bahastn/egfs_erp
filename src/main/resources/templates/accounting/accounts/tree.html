@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" th:dir="${#locale.language == 'ar' ? 'rtl' : 'ltr'}">
+<head th:replace="~{fragments/common :: head(#{account.treeTitle})}"></head>
+<body th:with="activePage='accounts'">
+<div class="app-shell">
+    <aside th:replace="~{fragments/common :: sidebar}"></aside>
+    <div class="workspace">
+        <header th:replace="~{fragments/common :: topbar}"></header>
+        <main class="page-content">
+            <div class="page-heading">
+                <div><p class="eyebrow" th:text="#{account.readOnly}"></p><h1 th:text="#{account.treeHeading}"></h1></div>
+                <div class="d-flex gap-2 align-items-center">
+                    <span class="badge text-bg-primary-subtle" th:if="${selectedGroup != null}" th:text="${selectedGroup.name}"></span>
+                    <a class="btn btn-outline-secondary" th:href="@{/accounts(groupId=${selectedGroup?.id})}" th:text="#{account.backToSearch}"></a>
+                </div>
+            </div>
+            <form class="group-selector" method="get" th:action="@{/accounts/tree}">
+                <label for="tree-group" th:text="#{dashboard.group}"></label>
+                <div class="d-flex gap-2">
+                    <select id="tree-group" name="groupId" class="form-select" onchange="this.form.submit()">
+                        <option value="" th:text="#{dashboard.selectGroup}"></option>
+                        <option th:each="group : ${groups}" th:value="${group.id}" th:text="${group.name}"
+                                th:selected="${selectedGroup != null && selectedGroup.id == group.id}"></option>
+                    </select>
+                    <noscript><button class="btn btn-secondary" type="submit" th:text="#{account.apply}"></button></noscript>
+                </div>
+            </form>
+            <div class="alert alert-info" th:if="${groups.isEmpty()}" th:text="#{dashboard.noGroups}"></div>
+            <div class="alert alert-light border" th:if="${!groups.isEmpty() && selectedGroup == null}" th:text="#{account.noGroup}"></div>
+            <th:block th:if="${selectedGroup != null}">
+                <section class="content-card">
+                    <div class="card-heading">
+                        <div><h2 th:text="#{account.treeHeading}"></h2><span class="text-muted" th:text="#{account.results(${hierarchy.totalAccounts})}"></span></div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-sm btn-outline-secondary" type="button" data-tree-toggle="expand" th:text="#{account.expandAll}"></button>
+                            <button class="btn btn-sm btn-outline-secondary" type="button" data-tree-toggle="collapse" th:text="#{account.collapseAll}"></button>
+                        </div>
+                    </div>
+                    <p class="small text-muted" th:text="#{account.treeEvidenceNote}"></p>
+                    <p class="empty-state" th:if="${hierarchy.totalAccounts == 0}" th:text="#{account.noResults}"></p>
+                    <p class="alert alert-light border" th:if="${hierarchy.totalAccounts > 0 && hierarchy.roots.isEmpty()}" th:text="#{account.noRoots}"></p>
+                    <ul th:if="${!hierarchy.roots.isEmpty()}" th:replace="~{fragments/account_tree :: nodes(${hierarchy.roots}, ${selectedGroup.id})}"></ul>
+                </section>
+                <section class="content-card relation-issues" th:if="${!hierarchy.orphans.isEmpty()}">
+                    <div class="card-heading"><h2 th:text="#{account.orphans}"></h2><span class="badge text-bg-warning" th:text="${hierarchy.orphans.size()}"></span></div>
+                    <p class="small text-muted" th:text="#{account.orphanNote}"></p>
+                    <ul th:replace="~{fragments/account_tree :: nodes(${hierarchy.orphans}, ${selectedGroup.id})}"></ul>
+                </section>
+                <section class="content-card relation-issues" th:if="${!hierarchy.cycles.isEmpty()}">
+                    <div class="card-heading"><h2 th:text="#{account.cycles}"></h2><span class="badge text-bg-danger" th:text="${hierarchy.cycles.size()}"></span></div>
+                    <p class="small text-muted" th:text="#{account.cycleNote}"></p>
+                    <ul th:replace="~{fragments/account_tree :: nodes(${hierarchy.cycles}, ${selectedGroup.id})}"></ul>
+                </section>
+            </th:block>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/common :: scripts}"></div>
+</body>
+</html>

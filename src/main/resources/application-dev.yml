@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    url: ${EGFS_DB_URL:jdbc:postgresql://localhost:5432/egfs_erp}
+    username: ${EGFS_DB_USERNAME:egfs_erp}
+    password: ${EGFS_DB_PASSWORD:egfs_erp@2026}
+  flyway:
+    enabled: true
+  thymeleaf:
+    cache: false
+server:
+  servlet:
+    session:
+      cookie:
+        secure: false
+egfs:
+  security:
+    bootstrap-admin:
+      enabled: ${EGFS_BOOTSTRAP_ADMIN_ENABLED:true}
+      username: ${EGFS_ADMIN_USERNAME:admin}
+      password: ${EGFS_ADMIN_PASSWORD:admin123}

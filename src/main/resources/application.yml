@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: EGFS-ERP
+  datasource:
+    url: ${EGFS_DB_URL:jdbc:postgresql://localhost:5432/egfs_erp}
+    username: ${EGFS_DB_USERNAME:egfs_erp}
+    password: ${EGFS_DB_PASSWORD:egfs_erp@2026}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  thymeleaf:
+    cache: false
+  messages:
+    basename: messages
+    encoding: UTF-8
+  web:
+    locale: en
+    locale-resolver: fixed
+server:
+  port: ${EGFS_SERVER_PORT:8080}
+  forward-headers-strategy: ${EGFS_SERVER_FORWARD_HEADERS_STRATEGY:none}
+  shutdown: graceful
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        http-only: true
+        secure: ${EGFS_COOKIE_SECURE:false}
+        same-site: lax
+logging:
+  level:
+    root: info
+    com.egfs.erp: info
+
+egfs:
+  ui:
+    date-time-pattern: ${EGFS_DATE_TIME_PATTERN:yyyy-MM-dd HH:mm}
+    number-pattern: ${EGFS_NUMBER_PATTERN:#,##0.00##}
+  security:
+    bootstrap-admin:
+      enabled: ${EGFS_BOOTSTRAP_ADMIN_ENABLED:true}
+      username: ${EGFS_ADMIN_USERNAME:admin}
+      password: ${EGFS_ADMIN_PASSWORD:admin123}
+      display-name: ${EGFS_ADMIN_DISPLAY_NAME:System Administrator}

@@ -1,0 +1,2 @@
+ALTER TABLE account ADD COLUMN child_count SMALLINT;
+ALTER TABLE account ADD COLUMN view_level SMALLINT;

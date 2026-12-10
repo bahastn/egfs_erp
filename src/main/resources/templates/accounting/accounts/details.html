@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" th:dir="${#locale.language == 'ar' ? 'rtl' : 'ltr'}">
+<head th:replace="~{fragments/common :: head(#{account.detailsTitle})}"></head>
+<body th:with="activePage='accounts'">
+<div class="app-shell">
+    <aside th:replace="~{fragments/common :: sidebar}"></aside>
+    <div class="workspace">
+        <header th:replace="~{fragments/common :: topbar}"></header>
+        <main class="page-content">
+            <div class="page-heading">
+                <div><p class="eyebrow" th:text="#{account.readOnly}"></p><h1><span th:text="${account.accountNumber}"></span> · <span th:text="${account.name}"></span></h1></div>
+                <div class="d-flex gap-2">
+                    <a class="btn btn-outline-secondary" th:href="@{/accounts(groupId=${selectedGroup.id})}" th:text="#{account.backToSearch}"></a>
+                    <a class="btn btn-primary" th:href="@{/accounts/tree(groupId=${selectedGroup.id})}" th:text="#{account.treeHeading}"></a>
+                </div>
+            </div>
+            <div class="mb-3">
+                <span class="badge text-bg-primary-subtle" th:text="${selectedGroup.name}"></span>
+                <span class="badge" th:classappend="${account.active != null && account.active} ? 'text-bg-success' : 'text-bg-secondary'"
+                      th:text="${account.active != null && account.active} ? #{account.active} : #{account.inactive}"></span>
+                <span class="badge text-bg-light" th:if="${account.detailAccount != null && account.detailAccount}" th:text="#{account.detailAccount}"></span>
+            </div>
+            <div class="detail-grid">
+                <section class="content-card">
+                    <div class="card-heading"><h2 th:text="#{account.generalInfo}"></h2></div>
+                    <dl class="detail-list">
+                        <div><dt th:text="#{account.number}"></dt><dd th:text="${account.accountNumber}"></dd></div>
+                        <div><dt th:text="#{account.name}"></dt><dd th:text="${account.name}"></dd></div>
+                        <div><dt th:text="#{account.cleanName}"></dt><dd th:text="${account.cleanName}"></dd></div>
+                        <div><dt th:text="#{account.englishName}"></dt><dd th:text="${account.englishName}"></dd></div>
+                        <div><dt th:text="#{account.englishCleanName}"></dt><dd th:text="${account.englishCleanName}"></dd></div>
+                        <div><dt th:text="#{account.type}"></dt><dd th:text="${account.accountType}"></dd></div>
+                        <div><dt th:text="#{account.currency}"></dt><dd th:text="${account.currency}"></dd></div>
+                        <div><dt th:text="#{account.branch}"></dt><dd th:text="${account.branch}"></dd></div>
+                        <div><dt th:text="#{account.workVatNumber}"></dt><dd th:text="${account.workVatNumber}"></dd></div>
+                        <div><dt th:text="#{account.viewLevel}"></dt><dd th:text="${account.viewLevel}"></dd></div>
+                    </dl>
+                </section>
+                <section class="content-card">
+                    <div class="card-heading"><h2 th:text="#{account.contactInfo}"></h2></div>
+                    <dl class="detail-list">
+                        <div><dt th:text="#{account.address1}"></dt><dd th:text="${account.address1}"></dd></div>
+                        <div><dt th:text="#{account.address2}"></dt><dd th:text="${account.address2}"></dd></div>
+                        <div><dt th:text="#{account.homePhone}"></dt><dd th:text="${account.homePhone}"></dd></div>
+                        <div><dt th:text="#{account.workPhone}"></dt><dd th:text="${account.workPhone}"></dd></div>
+                        <div><dt th:text="#{account.faxPhone}"></dt><dd th:text="${account.faxPhone}"></dd></div>
+                        <div><dt th:text="#{account.solarPhone}"></dt><dd th:text="${account.solarPhone}"></dd></div>
+                    </dl>
+                </section>
+            </div>
+            <section class="content-card">
+                <div class="card-heading"><h2 th:text="#{account.balances}"></h2></div>
+                <div class="table-responsive"><table class="table erp-table balance-table">
+                    <thead><tr><th th:text="#{account.balanceBasis}"></th><th class="text-end" th:text="#{account.initialBalance}"></th>
+                        <th class="text-end" th:text="#{account.debitSum}"></th><th class="text-end" th:text="#{account.creditSum}"></th>
+                        <th class="text-end" th:text="#{account.balance}"></th><th class="text-end" th:text="#{account.estimatedBalance}"></th></tr></thead>
+                    <tbody><tr><td th:text="#{account.groupCurrencyBasis}"></td>
+                        <td class="text-end numeric" th:text="${@formats.number(account.initialBalance)}"></td>
+                        <td class="text-end numeric" th:text="${@formats.number(account.debitSum)}"></td>
+                        <td class="text-end numeric" th:text="${@formats.number(account.creditSum)}"></td>
+                        <td class="text-end numeric strong-balance" th:text="${@formats.number(account.balance)}"></td>
+                        <td class="text-end numeric" th:text="${@formats.number(account.estimatedBalance)}"></td></tr>
+                    <tr><td th:text="#{account.accountCurrencyBasis}"></td>
+                        <td class="text-end numeric" th:text="${@formats.number(account.accountCurrencyInitialBalance)}"></td>
+                        <td class="text-end numeric" th:text="${@formats.number(account.accountCurrencyDebitSum)}"></td>
+                        <td class="text-end numeric" th:text="${@formats.number(account.accountCurrencyCreditSum)}"></td>
+                        <td class="text-end numeric strong-balance" th:text="${@formats.number(account.accountCurrencyBalance)}"></td>
+                        <td class="text-end numeric" th:text="${@formats.number(account.accountCurrencyEstimatedBalance)}"></td></tr></tbody>
+                </table></div>
+            </section>
+            <div class="detail-grid">
+                <section class="content-card">
+                    <div class="card-heading"><h2 th:text="#{account.relations}"></h2></div>
+                    <h3 th:text="#{account.parent}"></h3>
+                    <a th:if="${details.parent != null}" class="relation-link" th:href="@{/accounts/{groupId}/{accountNumber}(groupId=${selectedGroup.id},accountNumber=${details.parent.accountNumber})}">
+                        <span th:text="${details.parent.accountNumber}"></span> · <span th:text="${details.parent.name}"></span></a>
+                    <div class="alert alert-warning" th:if="${details.parent == null && account.fatherNumber != null && account.fatherNumber > 0}">
+                        <span th:text="#{account.parentMissing}"></span>: <strong th:text="${account.fatherNumber}"></strong></div>
+                    <p class="text-muted" th:if="${account.fatherNumber == null || account.fatherNumber < 1}" th:text="#{account.rootAccount}"></p>
+                    <div class="relation-counts"><span th:text="#{account.declaredChildren}"></span> <strong th:text="${account.childCount}"></strong></div>
+                    <h3 th:text="#{account.children}"></h3>
+                    <div class="child-list">
+                        <a class="relation-link" th:each="child : ${details.children}" th:href="@{/accounts/{groupId}/{accountNumber}(groupId=${selectedGroup.id},accountNumber=${child.accountNumber})}">
+                            <span th:text="${child.accountNumber}"></span> · <span th:text="${child.name}"></span></a>
+                        <p class="text-muted" th:if="${details.children.isEmpty()}" th:text="#{account.noChildren}"></p>
+                    </div>
+                </section>
+                <section class="content-card">
+                    <div class="card-heading"><h2 th:text="#{account.activity}"></h2></div>
+                    <dl class="detail-list">
+                        <div><dt th:text="#{account.lastAccounting}"></dt><dd th:text="${@formats.dateTime(account.lastAccountingTransactionAt)}"></dd></div>
+                        <div><dt th:text="#{account.lastStock}"></dt><dd th:text="${@formats.dateTime(account.lastStockTransactionAt)}"></dd></div>
+                        <div><dt th:text="#{account.remark}"></dt><dd th:text="${account.remark}"></dd></div>
+                    </dl>
+                </section>
+            </div>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/common :: scripts}"></div>
+</body>
+</html>

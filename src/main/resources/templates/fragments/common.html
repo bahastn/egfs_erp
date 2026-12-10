@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title th:text="${title} + ' | EGFS-ERP'">EGFS-ERP</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.8/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/egfs.css}">
+</head>
+<body>
+<aside th:fragment="sidebar" class="sidebar" id="sidebar" aria-label="Primary navigation">
+    <a class="brand" th:href="@{/}">
+        <span class="brand-mark">E</span>
+        <span><strong>EGFS-ERP</strong><small th:text="#{app.fullName}">EGFS Enterprise Resource Planning System</small></span>
+    </a>
+    <nav class="sidebar-nav">
+        <a th:href="@{/(groupId=${selectedGroup?.id})}" th:classappend="${activePage == 'dashboard'} ? 'active'">
+            <span class="nav-icon" aria-hidden="true">▦</span><span th:text="#{nav.dashboard}">Dashboard</span>
+        </a>
+        <a sec:authorize="hasAuthority('ACCOUNT_READ')" th:href="@{/accounts(groupId=${selectedGroup?.id})}" th:classappend="${activePage == 'accounts'} ? 'active'">
+            <span class="nav-icon" aria-hidden="true">≡</span><span th:text="#{nav.accounts}">Accounts</span>
+        </a>
+    </nav>
+    <div class="sidebar-foot">EGFS-ERP · Java 21</div>
+</aside>
+<header th:fragment="topbar" class="topbar">
+    <button class="icon-button d-lg-none" type="button" id="sidebar-toggle" th:aria-label="#{nav.openMenu}">☰</button>
+    <form class="global-search" th:action="@{/accounts}" method="get" role="search" th:attr="data-suggestions-url=@{/accounts/suggestions}">
+        <input type="hidden" name="groupId" th:if="${selectedGroup != null}" th:value="${selectedGroup.id}">
+        <label class="visually-hidden" for="global-query" th:text="#{nav.search}">Search</label>
+        <input id="global-query" name="query" type="search" maxlength="100" autocomplete="off"
+               th:placeholder="#{nav.search}" th:aria-label="#{nav.search}">
+        <input type="hidden" name="field" value="NAME">
+        <div class="search-suggestions" id="global-search-suggestions" hidden></div>
+    </form>
+    <div class="topbar-actions">
+        <span class="language-switch" th:aria-label="#{nav.language}"><a th:href="${localeUrls.english}" lang="en">EN</a><span>·</span><a th:href="${localeUrls.arabic}" lang="ar">عربي</a></span>
+        <span class="user-name" sec:authorize="isAuthenticated()" sec:authentication="name">user</span>
+        <form th:action="@{/logout}" method="post" sec:authorize="isAuthenticated()">
+            <button class="btn btn-outline-secondary btn-sm" type="submit" th:text="#{nav.logout}">Log out</button>
+        </form>
+    </div>
+</header>
+<div th:fragment="scripts">
+    <script th:src="@{/webjars/bootstrap/5.3.8/js/bootstrap.bundle.min.js}"></script>
+    <script th:src="@{/js/egfs.js}"></script>
+</div>
+</body>
+</html>

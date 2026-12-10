@@ -1,0 +1,50 @@
+{
+  "evidence_root": "C:\\Castle\\Asseal2005_RE_Analysis",
+  "source_sha256": {
+    "Asseal2005_COMPLETE_REVERSE_ENGINEERING.md": "c9eee364e93c59305444c09adc3b0cbedfeb115607ce3808f2af713b226a16b2",
+    "Asseal2005_FUNCTIONAL_RECONSTRUCTION.md": "92f03216027e3a4a09720630ebb875bdbb0c5a59968171ad83d1e536a5479d65",
+    "evidence\\asseal_final_checkpoint.json": "a7587bac0164b970f5e498e77aabb48d2082276be43571f0dbca0fe181f69fb1",
+    "inventories\\functional_form_inventory.csv": "63a6bb590c9c39c50c27a1b6dd95fcf39e84fce9015394f5f5f089e80410b1be",
+    "inventories\\operation_handler_map.csv": "ea4bf9d3fa8fec7dd6a4be564d994d0101103871c29b60e0d9c9da241121a103",
+    "inventories\\complete_function_inventory.csv": "07f21719c712b5ef439066fbf651e7787c7a9fcdaac906bbaf9b863112b3e569",
+    "inventories\\paradox_files.json": "1f59e9c69e764ce85d5c975610900984695ccce76009e6886a854f0b08b88b6a",
+    "inventories\\paradox_columns.csv": "e3a69e63e2a7eef891ae6bd6c9235cac2747b426990965ace765a186921f4e5d",
+    "inventories\\report_logic_operations.json": "e9669b051626ece6076daba01dcb7e5ece75fe594912f468d4339052fc9daf63"
+  },
+  "counts": {
+    "forms": 407,
+    "methods": 24283,
+    "physical_tables": 123,
+    "reports": 589
+  },
+  "module_counts": {
+    "M01": 8,
+    "M02": 7,
+    "M03": 4,
+    "M04": 9,
+    "M05": 16,
+    "M06": 6,
+    "M09": 5,
+    "M10": 6,
+    "M11": 12,
+    "M12": 5,
+    "M13": 1,
+    "M14": 9,
+    "M15": 7,
+    "M16": 4,
+    "M17": 6,
+    "M18": 7,
+    "M19": 22,
+    "M20": 10,
+    "M21": 1,
+    "M22": 249,
+    "M24": 6,
+    "M25": 7
+  },
+  "method_recovery_counts": {
+    "ghidra-inventory-not-decompiled": 19285,
+    "pseudocode-recovered": 1210,
+    "rtti-confirmed-ghidra-function-unavailable": 3788
+  },
+  "interpretation_boundary": "Module ownership is inferred unless the row explicitly cites VMT/resource evidence. Generated indexes do not establish runtime behavior or implementation completeness."
+}
