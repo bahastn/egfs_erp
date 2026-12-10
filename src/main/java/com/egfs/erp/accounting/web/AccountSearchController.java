@@ -39,12 +39,13 @@ public class AccountSearchController {
     @GetMapping("/suggestions")
     @ResponseBody
     public List<AccountSuggestion> suggestions(@RequestParam Long groupId,
-                                               @RequestParam(defaultValue = "") @Size(max = 100) String query) {
+                                               @RequestParam(defaultValue = "") @Size(max = 100) String query,
+                                               @RequestParam(defaultValue = "NAME") AccountSearchField field) {
         if (query.isBlank()) {
             return List.of();
         }
         groupService.select(groupId);
-        return accountSearchService.search(new AccountSearchCriteria(groupId, query.trim(), AccountSearchField.NAME,
+        return accountSearchService.search(new AccountSearchCriteria(groupId, query.trim(), field,
                         false, 0, 8, AccountSort.ACCOUNT_NUMBER, Sort.Direction.ASC))
                 .map(account -> new AccountSuggestion(account.accountNumber(), account.name(), account.englishName()))
                 .getContent();

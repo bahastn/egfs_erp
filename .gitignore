@@ -7,3 +7,5 @@ target/
 .env
 application-local.yml
 *.local.properties
+browser_evidence/
+browser_journal_verify.py

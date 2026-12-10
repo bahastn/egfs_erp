@@ -141,7 +141,10 @@ a { text-decoration: none; }
 .form-card { max-width: 1050px; }
 .settings-section { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--egfs-border); }
 .form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.form-grid-span-3 { grid-column: 1 / -1; }
 .form-actions { display: flex; gap: .65rem; margin-top: 1.4rem; }
+.account-lookup { width: 100%; }
+.account-lookup .account-suggestions { inset-inline: 0; top: calc(100% + .3rem); }
 .sticky-form-actions { position: sticky; bottom: 0; z-index: 10; padding: .8rem; margin: 0; background: rgba(255,255,255,.96); border: 1px solid var(--egfs-border); border-radius: .65rem; }
 .required-label::after { content: " *"; color: #b02a37; }
 .invalid-feedback { display: block; }

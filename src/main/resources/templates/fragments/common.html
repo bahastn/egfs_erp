@@ -21,6 +21,9 @@
         <a sec:authorize="hasAuthority('ACCOUNT_READ')" th:href="@{/accounts(groupId=${selectedGroup?.id})}" th:classappend="${activePage == 'accounts'} ? 'active'">
             <span class="nav-icon" aria-hidden="true">≡</span><span th:text="#{nav.accounts}">Accounts</span>
         </a>
+        <a sec:authorize="hasAuthority('ACCOUNT_READ')" th:href="@{/journals(groupId=${selectedGroup?.id})}" th:classappend="${activePage == 'journals'} ? 'active'">
+            <span class="nav-icon" aria-hidden="true">✎</span><span th:text="#{nav.journals}">Journals</span>
+        </a>
         <a sec:authorize="hasAuthority('GROUP_WRITE')" th:href="@{/configuration/groups}" th:classappend="${activePage == 'configuration'} ? 'active'">
             <span class="nav-icon" aria-hidden="true">⚙</span><span th:text="#{nav.configuration}">Configuration</span>
         </a>

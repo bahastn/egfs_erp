@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:lang="${#locale.language}" th:dir="${#locale.language == 'ar' ? 'rtl' : 'ltr'}">
+<head th:replace="~{fragments/common :: head(#{journal.title})}"></head>
+<body th:with="activePage='journals'">
+<div class="app-shell">
+    <aside th:replace="~{fragments/common :: sidebar}"></aside>
+    <div class="workspace">
+        <header th:replace="~{fragments/common :: topbar}"></header>
+        <main class="page-content">
+            <div class="alert alert-success" th:if="${success != null}" th:text="#{${success}}"></div>
+            <div class="page-heading">
+                <div><p class="eyebrow" th:text="#{journal.title}"></p><h1 th:text="#{journal.heading}"></h1></div>
+                <div class="d-flex gap-2 align-items-center">
+                    <span class="badge text-bg-primary-subtle" th:if="${selectedGroup != null}" th:text="${selectedGroup.name}"></span>
+                    <a class="btn btn-primary" th:if="${selectedGroup != null}" sec:authorize="hasAuthority('ACCOUNT_WRITE')" th:href="@{/journals/{groupId}/new(groupId=${selectedGroup.id})}" th:text="#{journal.new}"></a>
+                </div>
+            </div>
+            <div class="alert alert-info" th:if="${groups.isEmpty()}" th:text="#{dashboard.noGroups}"></div>
+            <div class="alert alert-light border" th:if="${!groups.isEmpty() && selectedGroup == null}" th:text="#{journal.noGroup}"></div>
+            <section class="content-card" th:if="${selectedGroup != null}">
+                <div class="card-heading">
+                    <h2 th:text="#{journal.title}"></h2>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle erp-table">
+                        <thead><tr>
+                            <th th:text="#{journal.number}"></th>
+                            <th th:text="#{journal.date}"></th>
+                            <th th:text="#{journal.description}"></th>
+                            <th th:text="#{journal.reference}"></th>
+                            <th class="text-end" th:text="#{journal.totalDebit}"></th>
+                            <th class="text-end" th:text="#{journal.totalCredit}"></th>
+                            <th th:text="#{journal.status}"></th>
+                            <th sec:authorize="hasAuthority('ACCOUNT_WRITE')" th:text="#{common.actions}"></th>
+                        </tr></thead>
+                        <tbody>
+                        <tr th:each="journal : ${journals}">
+                            <td class="account-number" th:text="${journal.journalNumber}"></td>
+                            <td th:text="${journal.entryDate}"></td>
+                            <td><a class="primary-cell" th:href="@{/journals/{groupId}/{journalNumber}(groupId=${selectedGroup.id},journalNumber=${journal.journalNumber})}" th:text="${journal.description} ?: '—'"></a></td>
+                            <td th:text="${journal.reference} ?: '—'"></td>
+                            <td class="text-end numeric" th:text="${@formats.number(journal.totalDebits())}"></td>
+                            <td class="text-end numeric" th:text="${@formats.number(journal.totalCredits())}"></td>
+                            <td><span class="badge" th:classappend="${journal.status.name() == 'POSTED'} ? 'text-bg-success' : 'text-bg-secondary'" th:text="#{${'journal.status.' + journal.status.name()}}"></span></td>
+                            <td sec:authorize="hasAuthority('ACCOUNT_WRITE')">
+                                <div class="table-actions">
+                                    <a class="btn btn-sm btn-outline-primary" th:href="@{/journals/{groupId}/{journalNumber}/edit(groupId=${selectedGroup.id},journalNumber=${journal.journalNumber})}" th:text="#{common.edit}"></a>
+                                    <form method="post" th:action="@{/journals/{groupId}/{journalNumber}/post(groupId=${selectedGroup.id},journalNumber=${journal.journalNumber})}" th:if="${journal.status.name() == 'PENDING'}" th:attr="data-confirm=#{journal.postConfirm}">
+                                        <button class="btn btn-sm btn-outline-success" type="submit" th:text="#{journal.post}"></button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${journals.isEmpty()}"><td colspan="8" class="empty-state" th:text="#{journal.noResults}"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/common :: scripts}"></div>
+</body>
+</html>

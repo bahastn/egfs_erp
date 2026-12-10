@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}" th:dir="${#locale.language == 'ar' ? 'rtl' : 'ltr'}">
+<head th:replace="~{fragments/common :: head(${editing} ? #{journal.editTitle} : #{journal.newTitle})}"></head>
+<body th:with="activePage='journals'">
+<div class="app-shell">
+    <aside th:replace="~{fragments/common :: sidebar}"></aside>
+    <div class="workspace">
+        <header th:replace="~{fragments/common :: topbar}"></header>
+        <main class="page-content">
+            <div class="page-heading">
+                <div><p class="eyebrow" th:text="${selectedGroup.name}"></p><h1 th:text="${editing} ? #{journal.editTitle} : #{journal.newTitle}"></h1></div>
+                <a class="btn btn-outline-secondary" th:href="@{/journals/{groupId}(groupId=${selectedGroup.id})}" th:text="#{common.cancel}"></a>
+            </div>
+            <form method="post" th:action="${formAction}" th:object="${journalForm}" id="journal-form">
+                <div class="alert alert-danger" th:if="${#fields.hasErrors('*')}">
+                    <p class="mb-1" th:text="#{validation.fixErrors}"></p>
+                    <ul class="mb-0"><li th:each="error : ${#fields.errors('*')}" th:text="${error}"></li></ul>
+                </div>
+                <section class="content-card">
+                    <div class="card-heading"><h2 th:text="#{journal.heading}"></h2></div>
+                    <div class="form-grid">
+                        <div><label for="journal-number" class="form-label required-label" th:text="#{journal.number}"></label>
+                            <input id="journal-number" th:field="*{journalNumber}" type="number" min="1" required class="form-control" th:classappend="${#fields.hasErrors('journalNumber')} ? 'is-invalid'" th:readonly="${editing}">
+                            <div class="invalid-feedback" th:errors="*{journalNumber}"></div></div>
+                        <div><label for="journal-date" class="form-label required-label" th:text="#{journal.date}"></label>
+                            <input id="journal-date" th:field="*{entryDate}" type="date" required class="form-control" th:classappend="${#fields.hasErrors('entryDate')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{entryDate}"></div></div>
+                        <div><label for="journal-time" class="form-label" th:text="#{journal.time}"></label>
+                            <input id="journal-time" th:field="*{entryTime}" type="time" class="form-control" th:classappend="${#fields.hasErrors('entryTime')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{entryTime}"></div></div>
+                        <div><label for="journal-other-date" class="form-label" th:text="#{journal.otherDate}"></label>
+                            <input id="journal-other-date" th:field="*{otherDate}" type="date" class="form-control" th:classappend="${#fields.hasErrors('otherDate')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{otherDate}"></div></div>
+                        <div><label for="journal-hijri" class="form-label" th:text="#{journal.hijriDate}"></label>
+                            <input id="journal-hijri" th:field="*{hijriDate}" maxlength="20" class="form-control" th:classappend="${#fields.hasErrors('hijriDate')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{hijriDate}"></div></div>
+                        <div><label for="journal-currency" class="form-label" th:text="#{journal.currency}"></label>
+                            <input id="journal-currency" th:field="*{currencyCode}" type="number" min="0" max="32767" class="form-control" th:classappend="${#fields.hasErrors('currencyCode')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{currencyCode}"></div></div>
+                        <div><label for="journal-rate" class="form-label" th:text="#{journal.exchangeRate}"></label>
+                            <input id="journal-rate" th:field="*{exchangeRate}" type="number" step="0.000001" class="form-control" th:classappend="${#fields.hasErrors('exchangeRate')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{exchangeRate}"></div></div>
+                        <div><label for="journal-reference" class="form-label" th:text="#{journal.reference}"></label>
+                            <input id="journal-reference" th:field="*{reference}" maxlength="50" class="form-control" th:classappend="${#fields.hasErrors('reference')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{reference}"></div></div>
+                        <div><label for="journal-reference-number" class="form-label" th:text="#{journal.referenceNumber}"></label>
+                            <input id="journal-reference-number" th:field="*{referenceNumber}" maxlength="50" class="form-control" th:classappend="${#fields.hasErrors('referenceNumber')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{referenceNumber}"></div></div>
+                        <div><label for="journal-sanad" class="form-label" th:text="#{journal.sanadNumber}"></label>
+                            <input id="journal-sanad" th:field="*{sanadNumber}" maxlength="50" class="form-control" th:classappend="${#fields.hasErrors('sanadNumber')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{sanadNumber}"></div></div>
+                        <div class="form-grid-span-3"><label for="journal-description" class="form-label" th:text="#{journal.description}"></label>
+                            <input id="journal-description" th:field="*{description}" maxlength="255" class="form-control" th:classappend="${#fields.hasErrors('description')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{description}"></div></div>
+                    </div>
+                </section>
+                <section class="content-card">
+                    <div class="card-heading">
+                        <h2 th:text="#{journal.lines}"></h2>
+                        <button type="button" class="btn btn-outline-primary btn-sm" id="add-line" th:text="#{journal.new}">Add line</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table erp-table" id="lines-table">
+                            <thead><tr>
+                                <th th:text="#{journal.line}"></th>
+                                <th th:text="#{journal.account}"></th>
+                                <th th:text="#{journal.debit}"></th>
+                                <th th:text="#{journal.credit}"></th>
+                                <th th:text="#{journal.description}"></th>
+                                <th th:text="#{common.actions}"></th>
+                            </tr></thead>
+                            <tbody>
+                            <tr th:each="line, iter : *{lines}" class="journal-line">
+                                <td class="line-number" th:text="${iter.index + 1}"></td>
+                                <td>
+                                    <div class="position-relative account-lookup">
+                                        <input type="hidden" th:field="*{lines[__${iter.index}__].accountNumber}" class="account-number-input">
+                                        <input type="text" class="form-control account-lookup-input" th:value="${line.accountName} ?: ''" th:placeholder="#{journal.account}" autocomplete="off">
+                                        <div class="search-suggestions account-suggestions" hidden></div>
+                                        <div class="invalid-feedback" th:errors="*{lines[__${iter.index}__].accountNumber}"></div>
+                                    </div>
+                                </td>
+                                <td><input type="number" step="0.0001" min="0" th:field="*{lines[__${iter.index}__].debitAmount}" class="form-control debit-input" th:classappend="${#fields.hasErrors('lines[__${iter.index}__].debitAmount')} ? 'is-invalid'">
+                                    <div class="invalid-feedback" th:errors="*{lines[__${iter.index}__].debitAmount}"></div></td>
+                                <td><input type="number" step="0.0001" min="0" th:field="*{lines[__${iter.index}__].creditAmount}" class="form-control credit-input" th:classappend="${#fields.hasErrors('lines[__${iter.index}__].creditAmount')} ? 'is-invalid'">
+                                    <div class="invalid-feedback" th:errors="*{lines[__${iter.index}__].creditAmount}"></div></td>
+                                <td><input type="text" maxlength="255" th:field="*{lines[__${iter.index}__].description}" class="form-control"></td>
+                                <td><button type="button" class="btn btn-sm btn-outline-danger remove-line" th:text="#{common.delete}"></button></td>
+                            </tr>
+                            </tbody>
+                            <tfoot><tr>
+                                <th colspan="2" th:text="#{journal.totalDebit}"></th>
+                                <th class="text-end" id="total-debit">0.00</th>
+                                <th class="text-end" id="total-credit">0.00</th>
+                                <th colspan="2"><span th:text="#{journal.difference}"></span>: <span id="difference">0.00</span></th>
+                            </tr></tfoot>
+                        </table>
+                    </div>
+                </section>
+                <div class="form-actions sticky-form-actions">
+                    <button class="btn btn-primary" type="submit" th:text="${editing} ? #{common.save} : #{journal.create}"></button>
+                    <a class="btn btn-outline-secondary" th:href="@{/journals/{groupId}(groupId=${selectedGroup.id})}" th:text="#{common.cancel}"></a>
+                </div>
+            </form>
+        </main>
+    </div>
+</div>
+<div th:replace="~{fragments/common :: scripts}"></div>
+<script th:src="@{/js/journal-lines.js}"></script>
+<script th:inline="javascript">
+    window.journalLinesConfig = {
+        suggestionsUrl: /*[[${suggestionsUrl}]]*/ '/accounts/suggestions',
+        messages: {
+            accountPlaceholder: /*[[#{journal.account}]]*/ 'Account',
+            line: /*[[#{journal.line}]]*/ 'Line',
+            debit: /*[[#{journal.debit}]]*/ 'Debit',
+            credit: /*[[#{journal.credit}]]*/ 'Credit',
+            description: /*[[#{journal.description}]]*/ 'Description',
+            remove: /*[[#{common.delete}]]*/ 'Remove'
+        }
+    };
+</script>
+</body>
+</html>
