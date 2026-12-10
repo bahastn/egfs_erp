@@ -23,7 +23,7 @@
                         </div>
                         <div>
                             <label for="group-name" class="form-label required-label" th:text="#{group.name}"></label>
-                            <input id="group-name" th:field="*{name}" maxlength="120" required class="form-control" th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'">
+                            <input id="group-name" th:field="*{name}" maxlength="50" required class="form-control" th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'">
                             <div class="invalid-feedback" th:errors="*{name}"></div>
                         </div>
                         <div>

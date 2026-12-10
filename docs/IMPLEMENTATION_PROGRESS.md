@@ -3,17 +3,24 @@
 ## Phase 0 — repository integrity and reproducible baseline
 
 - **Status:** completed
-- **Trigger:** public GitHub snapshot at `https://github.com/bahastn/egfs_erp.git` contained only documentation and `pom.xml`; all implementation code, migrations, templates, tests and tooling existed only in the local working tree.
+- **Trigger:** public GitHub `master` branch at `https://github.com/bahastn/egfs_erp.git` was a partial snapshot. It contained documentation, `pom.xml`, the account read/search domain, security and organization entities, and migrations V1–V4. It was missing the management controllers and services, DTOs, account/group forms, migrations V5–V6, templates for group and account forms, tests, provisioning scripts and tooling.
 - **Actions taken:**
   - Created a local tarball backup of `C:\Castle\EGFS-ERP` before any repository mutation.
-  - Committed the full local baseline to `main` as `bd3ea98`.
+  - Committed the complete local baseline to `main` as `bd3ea98`.
   - Created local safety branch `safety/phase0-baseline` pointing to the same commit.
   - Pushed `main` to the public repository.
   - Cloned the pushed commit into `C:\Castle\EGFS-ERP-fresh-clone`.
   - Verified `bash ./mvnw clean verify` on the fresh clone: **BUILD SUCCESS; 62 tests, 0 failures, 0 errors, 1 optional Docker-only skip**.
   - Provisioned a local PostgreSQL 12 database with `tools/db/provision-postgres.sh`.
-  - Started the application with `dev` profile and bootstrap admin enabled.
-  - Exercised real browser-equivalent HTTP workflows: login, business-group create/list/edit, account create/search/details/tree, and Arabic/English locale switching.
+  - Started the application with `dev` profile and bootstrap admin enabled using a new local development administrator password.
+  - Exercised the implemented workflows through real HTTP integration calls: login, business-group create/list/edit, account create/search/details/tree, and Arabic/English locale switching.
+  - Performed browser-automation verification with Playwright/Chromium against the running application:
+    - Login, group create/list/edit/delete, account create/search/details/tree/edit/delete.
+    - English LTR and Arabic RTL layout checks.
+    - All visible sidebar navigation links in the tested slices returned successful responses.
+    - Zero browser console errors and zero 4xx/5xx network responses.
+    - Screenshots and machine-readable results recorded in a temporary workspace outside the repository.
+  - Fixed one discovered UI defect: the business-group form name field allowed 120 characters in the browser while the server-side `BusinessGroupForm` limit is 50; `maxlength` was corrected to 50 in `templates/configuration/groups/form.html`.
 - **Note:** the GitHub default branch remains `master` from the earlier incomplete snapshot; `main` now holds the complete baseline and should be set as the default branch through the GitHub web UI (`gh` CLI is not installed on this host).
 
 ## Current baseline
