@@ -57,7 +57,7 @@ Pagination and modern permission checks are new technical behavior and must not 
 
 - Requested `F:\Castle` is unavailable; work is in `C:\Castle\EGFS-ERP`.
 - Java 21 was obtained locally as Temurin 21.0.13.1 under `.tooling`; the final `clean verify` passed 62 tests with no failures/errors. The available Maven runtime used Java 22 with compiler release 21.
-- Native PostgreSQL 16.16 validation passed for V1–V6, all current Accounts and group-management services and real HTTP workflows. Tests use fresh isolated databases. A system PostgreSQL 12 service and running EGFS instance were observed, but the live database was not inspected because authentication requires credentials not available to this audit.
+- Native PostgreSQL 16.16 validation passed for V1–V7, all current Accounts and group-management services and real HTTP workflows. Tests use fresh isolated databases. A system PostgreSQL 12 service and running EGFS instance were observed, but the live database was not inspected because authentication requires credentials not available to this audit.
 - Docker is unavailable, so the optional Testcontainers test remains skipped. This is not a substitute for, or a gap in, the 14 passing native-PostgreSQL tests.
 - Real HTTP/HTML/static assets were tested, but no visual browser/JavaScript execution session was performed.
 - Validation used fresh synthetic test data, not a populated legacy migration. V3-to-V4 upgrade rehearsal on a populated database and reconciliation with actual Paradox exports remain open.

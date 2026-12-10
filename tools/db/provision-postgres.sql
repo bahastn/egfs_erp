@@ -1,9 +1,9 @@
 DO $provisioning$
 BEGIN
     IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'egfs_erp') THEN
-        CREATE ROLE egfs_erp LOGIN PASSWORD 'egfserp@2026';
+        CREATE ROLE egfs_erp LOGIN PASSWORD :'EGFS_PASSWORD';
     ELSE
-        ALTER ROLE egfs_erp WITH LOGIN PASSWORD 'egfserp@2026';
+        ALTER ROLE egfs_erp WITH LOGIN PASSWORD :'EGFS_PASSWORD';
     END IF;
 END
 $provisioning$;

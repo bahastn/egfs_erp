@@ -12,48 +12,52 @@ All runtime profiles resolve to these project defaults:
 | JDBC URL | `jdbc:postgresql://localhost:5432/egfs_erp` |
 | Database | `egfs_erp` |
 | Username | `egfs_erp` |
-| Password | `egfserp@2026` |
+| Password | Set via `EGFS_DB_PASSWORD` environment variable |
 | Driver | `org.postgresql.Driver` |
 
-`application.yml` contains the shared defaults. `application-dev.yml` uses the same values, and `application-prod.yml` inherits them. `application-test.yml` declares the same defaults, but Spring tests override the database name with isolated test databases. No test is allowed to use the production database.
+`application.yml` contains the shared defaults and leaves the database password unset. `application-dev.yml` uses the same values, and `application-prod.yml` inherits them. `application-test.yml` declares the same defaults, but Spring tests override the database name with isolated test databases. No test is allowed to use the production database.
 
-The full JDBC URL can be overridden without changing application files:
+The full JDBC URL and credentials can be overridden without changing application files:
 
 ```bash
 export EGFS_DB_URL=jdbc:postgresql://database-host:5432/egfs_erp
 export EGFS_DB_USERNAME=egfs_erp
-export EGFS_DB_PASSWORD=egfserp@2026
+export EGFS_DB_PASSWORD='<set-strong-database-password>'
 ```
 
 The host therefore remains configurable while the database name and role stay standardized. Credentials are not written to application logs.
 
 ## Provision PostgreSQL
 
-Run provisioning only with an administrator connection and after reviewing the target host. The scripts create the role if needed, set its required password, create the database if needed, assign ownership and grant database privileges. They are idempotent and never drop or recreate a database.
+Run provisioning only with an administrator connection and after reviewing the target host. The scripts create the role if needed, set its required password from the `EGFS_DB_PASSWORD` environment variable, create the database if needed, assign ownership and grant database privileges. They are idempotent and never drop or recreate a database.
 
 ```bash
 export PGHOST=localhost
 export PGPORT=5432
 export PGUSER=postgres
 export PGPASSWORD='<administrator-password>'
+export EGFS_DB_PASSWORD='<set-strong-database-password>'
 bash tools/db/provision-postgres.sh
 ```
 
 PowerShell:
 
 ```powershell
+$env:EGFS_DB_PASSWORD = '<set-strong-database-password>'
 .\tools\db\provision-postgres.ps1
 ```
 
-The SQL can also be reviewed or executed directly as `tools/db/provision-postgres.sql`. It uses `IF NOT EXISTS`/existence checks and `ALTER` operations only. Do not run it against a production server without an approved maintenance window and backup.
+The SQL can be reviewed as `tools/db/provision-postgres.sql`. It uses `IF NOT EXISTS`/existence checks and `ALTER` operations only, and receives the role password through a psql variable. Do not run it against a production server without an approved maintenance window and backup.
 
 ## Development
+
+Create a local environment file that is not committed (`.env` and `application-local.yml` are ignored):
 
 ```bash
 export SPRING_PROFILES_ACTIVE=dev
 export EGFS_DB_URL=jdbc:postgresql://localhost:5432/egfs_erp
 export EGFS_DB_USERNAME=egfs_erp
-export EGFS_DB_PASSWORD=egfserp@2026
+export EGFS_DB_PASSWORD='<set-strong-database-password>'
 export EGFS_BOOTSTRAP_ADMIN_ENABLED=true
 export EGFS_ADMIN_USERNAME=admin
 export EGFS_ADMIN_PASSWORD='<at-least-12-character-development-password>'
@@ -80,7 +84,7 @@ All database-backed tests use native PostgreSQL through Zonky Embedded Postgres.
 
 The test manager strips Zonky's default `user=postgres` URL parameter so the standardized role is used. No automated test drops, truncates or overwrites the production database. Test data directories are cleaned at JVM shutdown. Optional Docker/Testcontainers verification is separate and skipped when Docker is unavailable.
 
-`DatabaseConfigurationIntegrationTest` checks profile defaults, actual role ownership/login privileges, repeated provisioning and all six current Flyway migrations. `DevelopmentProfileStartupIntegrationTest` and `ProductionProfileConfigurationIntegrationTest` start the `dev` and `prod` profiles against separate isolated databases and verify the actual connection role, database name and migrations. Existing native PostgreSQL service and real-HTTP integration tests remain in force.
+`DatabaseConfigurationIntegrationTest` checks profile defaults, actual role ownership/login privileges, repeated provisioning and all current Flyway migrations. `DevelopmentProfileStartupIntegrationTest` and `ProductionProfileConfigurationIntegrationTest` start the `dev` and `prod` profiles against separate isolated databases and verify the actual connection role, database name and migrations. Existing native PostgreSQL service and real-HTTP integration tests remain in force.
 
 ## Database backup and restore
 

@@ -35,7 +35,7 @@ Location on this host: `C:\Castle\EGFS-ERP`
 |---|---|---|
 | A — Analysis and architecture | Completed for the initial baseline | Complete generated matrices, source hashes, architecture and migration plans |
 | B — Project foundation | Completed and verified | Maven/Spring Boot, security, bilingual UI, dashboard and error pages |
-| C — Database | Accounts and group management validated on PostgreSQL | V1–V6 validated on native PostgreSQL 16.16; 122 physical tables remain |
+| C — Database | Accounts, group management and journal entry schema validated on PostgreSQL | V1–V7 validated on native PostgreSQL 16.16; 122 physical tables remain |
 | D — Business modules | Account and group slices validated | Search, suggestions, details, balances, hierarchy, current-field account CRUD and empty-group CRUD tested on PostgreSQL and real HTTP; no module fully reconstructed |
 | E — Reports | Not started | 589 reports inventoried |
 | F — Testing | Current increment passed | 62 tests, 0 failures/errors; 14 existing native-PostgreSQL tests preserved plus new profile/configuration tests; 1 optional Docker test skipped |
@@ -58,7 +58,7 @@ Location on this host: `C:\Castle\EGFS-ERP`
 - Seven legacy resources linked to Java targets in the generated traceability matrix; no original form is marked fully reconstructed.
 - Empty-business-group create, search/list, dashboard selection, identity edit and empty-only delete, with `GROUP_WRITE`, CSRF, validation and audit events.
 - Account create/edit/childless-delete and add-child navigation for the 31 migrated fields, with `ACCOUNT_WRITE`, group-scoped parent/cycle validation, preserved posting totals and audit events.
-- Real PostgreSQL 16.16 validation of all six Flyway migrations, current services and complete management workflows through embedded Tomcat.
+- Real PostgreSQL 16.16 validation of all seven Flyway migrations, current services and complete management workflows through embedded Tomcat.
 - Real HTTP crawl of every rendered internal navigation link from dashboard, accounts, details, tree and configuration; no unintended 404 remained.
 - Standardized `dev` and `prod` profiles on database/user `egfs_erp`; test-only native PostgreSQL binaries and isolated test databases are confined to `target` and excluded from the production JAR.
 - V4 corrects role/permission identity sequences after V1's explicit seed IDs; subsequent generated IDs were tested on PostgreSQL.
@@ -69,10 +69,10 @@ Location on this host: `C:\Castle\EGFS-ERP`
 
 ### Standardized PostgreSQL configuration (current)
 
-- All runtime profiles now default to `jdbc:postgresql://localhost:5432/egfs_erp`, username `egfs_erp` and password `egfserp@2026`; `application-prod.yml` inherits the shared defaults and `EGFS_DB_URL` keeps the host configurable.
+- All runtime profiles now default to `jdbc:postgresql://localhost:5432/egfs_erp` and username `egfs_erp`; the password is supplied through the `EGFS_DB_PASSWORD` environment variable and is not committed. `application-prod.yml` inherits the shared defaults and `EGFS_DB_URL` keeps the host configurable.
 - Added idempotent SQL and shell/PowerShell provisioning for the role, database, ownership and migration privileges. No provisioning was run against an existing production database.
 - Removed the H2 test dependency and migrated every database-backed Spring test to isolated native PostgreSQL databases owned by `egfs_erp`. The test manager removes Zonky's `user=postgres` override and preserves the required role/password.
-- Added profile resolution, actual role/ownership, repeat-provisioning, `dev` startup and `prod` configuration tests. `dev`/`prod` start against separate disposable databases and all six migrations pass. Optional Testcontainers uses the same role in an isolated container database.
+- Added profile resolution, actual role/ownership, repeat-provisioning, `dev` startup and `prod` configuration tests. `dev`/`prod` start against separate disposable databases and all seven migrations pass. Optional Testcontainers uses the same role in an isolated container database.
 - Added `README.md`, protected deployment environment example and systemd unit; updated deployment, migration, security and architecture guidance. No Docker or CI configuration files existed.
 - `bash ./mvnw clean verify`: **BUILD SUCCESS; 62 tests, 0 failures, 0 errors, 1 optional Docker-only skip**. Both provisioning wrappers passed syntax checks without executing SQL.
 

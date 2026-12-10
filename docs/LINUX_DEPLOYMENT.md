@@ -22,7 +22,7 @@ Use the standardized role/database and idempotent provisioning script, after rev
 bash tools/db/provision-postgres.sh
 ```
 
-The script creates `egfs_erp` role/database only when missing, sets password `egfserp@2026`, assigns ownership and grants database privileges. It never drops or recreates an existing database. Role ownership supplies the schema/migration privileges required by Flyway. Production uses the same database name and role as development; only the JDBC host is environment-specific.
+The script creates `egfs_erp` role/database only when missing, sets the password supplied in the `EGFS_DB_PASSWORD` environment variable, assigns ownership and grants database privileges. It never drops or recreates an existing database. Role ownership supplies the schema/migration privileges required by Flyway. Production uses the same database name and role as development; only the JDBC host and password are environment-specific.
 
 Store credentials in `/etc/egfs-erp/egfs-erp.env` with mode `0600`, owned by root or the service administrator. Start from `deploy/egfs-erp.env.example` and keep passwords out of logs.
 
@@ -32,7 +32,7 @@ Required environment:
 SPRING_PROFILES_ACTIVE=prod
 EGFS_DB_URL=jdbc:postgresql://127.0.0.1:5432/egfs_erp
 EGFS_DB_USERNAME=egfs_erp
-EGFS_DB_PASSWORD=egfserp@2026
+EGFS_DB_PASSWORD=<set-strong-database-password>
 EGFS_ADMIN_USERNAME=<initial-admin>
 EGFS_ADMIN_PASSWORD=<initial-secret>
 EGFS_BOOTSTRAP_ADMIN_ENABLED=false

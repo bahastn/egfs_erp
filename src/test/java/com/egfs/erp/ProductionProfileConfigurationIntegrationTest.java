@@ -38,6 +38,6 @@ class ProductionProfileConfigurationIntegrationTest {
             assertThat(connection.getCatalog()).isEqualTo("egfs_test_prod");
         }
         assertThat(environment.getProperty("spring.thymeleaf.cache", Boolean.class)).isTrue();
-        assertThat(flyway.info().applied()).hasSize(6);
+        assertThat(flyway.info().applied()).hasSize(7);
     }
 }

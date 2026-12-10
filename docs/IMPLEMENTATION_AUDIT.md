@@ -139,7 +139,7 @@ The complete per-screen missing/partial list is `traceability/forms.csv`; every 
 ## Database initialization requirements
 
 1. Use a dedicated PostgreSQL 16+ database and login; do not point development at an existing production database.
-2. Supply `EGFS_DB_URL`, `EGFS_DB_USERNAME` and `EGFS_DB_PASSWORD`; start the current JAR so Flyway applies V1–V6 and Hibernate validates the schema.
+2. Supply `EGFS_DB_URL`, `EGFS_DB_USERNAME` and `EGFS_DB_PASSWORD`; start the current JAR so Flyway applies V1–V7 and Hibernate validates the schema.
 3. For the first administrator only, set `EGFS_BOOTSTRAP_ADMIN_ENABLED=true`, an admin username and an explicit password of at least 12 characters. Disable bootstrap after the controlled login.
 4. Create a real, user-supplied empty group through **Configuration → Business groups**, or load genuine legacy groups through the future reconciled migration utility. No demo group, chart, currency or configuration values are required or inserted.
 5. Existing installations apply V5–V6 before the new management and general-configuration actions can be used. Restart/deploy the updated application through the normal controlled release process; this audit did not alter the running instance.
@@ -150,7 +150,7 @@ Final standard command: `bash ./mvnw clean verify`.
 
 - 62 tests run, 0 failures, 0 errors, 1 skipped.
 - The only skip is the optional Docker/Testcontainers test because Docker is unavailable; it is not a substitute for native PostgreSQL coverage.
-- Fourteen existing native PostgreSQL tests are preserved: seven service/migration tests and seven real-HTTP tests. New configuration tests verify profile defaults, actual role ownership/login/create privileges, repeat provisioning, `dev` startup, `prod` configuration and all six migrations on isolated databases.
+- Fourteen existing native PostgreSQL tests are preserved: seven service/migration tests and seven real-HTTP tests. New configuration tests verify profile defaults, actual role ownership/login/create privileges, repeat provisioning, `dev` startup, `prod` configuration and all current migrations on isolated databases.
 - Real HTTP verifies startup, database-backed login/logout, authorization, CSRF, empty and populated dashboards, group selection, group CRUD/search, evidenced secondary-name/period rendering and the six-field compatibility card, all six account search modes, suggestions, pagination/filtering, account CRUD, details, parent/child/tree behavior, English/Arabic, assets, validation, controlled errors and rendered internal navigation.
 - Test business groups/accounts are synthetic isolated fixtures used only by tests. They are never packaged as seed data or inserted into the live database.
 - Original legacy runtime parity, visual browser/JavaScript execution, actual live-database row counts and populated legacy-data reconciliation remain unverified.

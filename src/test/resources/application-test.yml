@@ -2,7 +2,7 @@ spring:
   datasource:
     url: ${EGFS_DB_URL:jdbc:postgresql://localhost:5432/egfs_erp}
     username: ${EGFS_DB_USERNAME:egfs_erp}
-    password: ${EGFS_DB_PASSWORD:egfserp@2026}
+    password: ${EGFS_DB_PASSWORD:}
     driver-class-name: org.postgresql.Driver
   flyway:
     enabled: true

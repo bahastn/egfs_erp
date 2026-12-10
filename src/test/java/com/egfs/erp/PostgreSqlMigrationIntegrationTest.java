@@ -21,7 +21,7 @@ class PostgreSqlMigrationIntegrationTest {
     static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:16-alpine")
             .withDatabaseName("egfs_test_containers")
             .withUsername("egfs_erp")
-            .withPassword("egfserp@2026");
+            .withPassword("egfs_test_password");
 
     @DynamicPropertySource
     static void databaseProperties(DynamicPropertyRegistry registry) {
@@ -38,7 +38,7 @@ class PostgreSqlMigrationIntegrationTest {
 
     @Test
     void migrationsAndEntityValidationRunOnPostgreSql() {
-        assertThat(flyway.info().applied()).hasSize(6);
+        assertThat(flyway.info().applied()).hasSize(7);
         assertThat(accountRepository.count()).isZero();
     }
 }

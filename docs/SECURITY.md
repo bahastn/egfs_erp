@@ -16,7 +16,7 @@
 
 ## Configuration
 
-The standardized project defaults are `jdbc:postgresql://localhost:5432/egfs_erp`, username `egfs_erp` and password `egfserp@2026`. Production injects the same credentials through `/etc/egfs-erp/egfs-erp.env` or a secret manager, with the JDBC host overridden through `EGFS_DB_URL` when needed. Never print database or administrator passwords in logs.
+The standardized project defaults are `jdbc:postgresql://localhost:5432/egfs_erp` and username `egfs_erp`; the database password is supplied through the `EGFS_DB_PASSWORD` environment variable and is never committed. Production injects credentials through `/etc/egfs-erp/egfs-erp.env` or a secret manager, with the JDBC host overridden through `EGFS_DB_URL` when needed. Never print database or administrator passwords in logs.
 
 - `EGFS_DB_URL`, `EGFS_DB_USERNAME`, `EGFS_DB_PASSWORD`
 - `EGFS_BOOTSTRAP_ADMIN_ENABLED=true` only for controlled initialization

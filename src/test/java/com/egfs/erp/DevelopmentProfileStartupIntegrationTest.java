@@ -38,6 +38,6 @@ class DevelopmentProfileStartupIntegrationTest {
             assertThat(connection.getMetaData().getUserName()).isEqualTo("egfs_erp");
             assertThat(connection.getCatalog()).isEqualTo("egfs_test_dev");
         }
-        assertThat(flyway.info().applied()).hasSize(6);
+        assertThat(flyway.info().applied()).hasSize(7);
     }
 }

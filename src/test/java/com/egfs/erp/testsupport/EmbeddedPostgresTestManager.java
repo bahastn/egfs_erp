@@ -15,7 +15,7 @@ import java.util.UUID;
 public final class EmbeddedPostgresTestManager {
 
     private static final String DATABASE_USERNAME = "egfs_erp";
-    private static final String DATABASE_PASSWORD = "egfserp@2026";
+    private static final String DATABASE_PASSWORD = "egfs_test_password";
     private static final Set<String> CREATED_DATABASES = new HashSet<>();
     private static final EmbeddedPostgres POSTGRES = start();
 

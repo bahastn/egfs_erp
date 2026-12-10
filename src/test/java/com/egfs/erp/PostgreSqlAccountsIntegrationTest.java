@@ -88,7 +88,7 @@ class PostgreSqlAccountsIntegrationTest {
         System.out.println("POSTGRES_TEST_VERSION=" + version);
         System.out.println("POSTGRES_TEST_DATABASE=" + database);
         System.out.println("FLYWAY_APPLIED_VERSIONS=" + versions);
-        assertThat(versions).containsExactly("1", "2", "3", "4", "5", "6");
+        assertThat(versions).containsExactly("1", "2", "3", "4", "5", "6", "7");
         assertThat(database).isEqualTo("egfs_accounts_service");
         assertThat(version).contains("PostgreSQL 16.16");
         assertThat(roleId).isGreaterThan(1L);

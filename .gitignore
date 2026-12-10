@@ -4,3 +4,6 @@ target/
 *.log
 .DS_Store
 .tooling/
+.env
+application-local.yml
+*.local.properties

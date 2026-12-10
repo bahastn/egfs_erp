@@ -21,7 +21,7 @@ class DatabaseConfigurationIntegrationTest {
 
     private static final String JDBC_URL = "${EGFS_DB_URL:jdbc:postgresql://localhost:5432/egfs_erp}";
     private static final String USERNAME = "${EGFS_DB_USERNAME:egfs_erp}";
-    private static final String PASSWORD = "${EGFS_DB_PASSWORD:egfserp@2026}";
+    private static final String PASSWORD = "${EGFS_DB_PASSWORD:}";
 
     @DynamicPropertySource
     static void databaseProperties(DynamicPropertyRegistry registry) {
@@ -69,6 +69,6 @@ class DatabaseConfigurationIntegrationTest {
         assertThat(canLogin).isTrue();
         assertThat(jdbcTemplate.queryForObject("SELECT current_database()", String.class))
                 .isEqualTo("egfs_test_provisioning");
-        assertThat(flyway.info().applied()).hasSize(6);
+        assertThat(flyway.info().applied()).hasSize(7);
     }
 }
